@@ -2,6 +2,13 @@
 
 [Visit the live Websiteli website](https://websiteli.ch/en/).
 
+## Websites built through Websiteli
+
+- [Jenifer Ciuciu-Kiss](https://jeniferciuciukiss.com/)
+- [Orgelia](https://orgelia.com/)
+- [Before You Trust](https://www.beforeyoutrust.org/)
+- [Rehomeo](https://rehomeo.ch/de/)
+- [Swiss Pet Cremation](https://swisspetcremation.ch/)
 
 ## 2026 Conversion Redesign Audit And Plan
 
