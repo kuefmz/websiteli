@@ -1,5 +1,8 @@
 # websiteli.ch
 
+[Visit the live Websiteli website](https://websiteli.ch/en/).
+
+
 ## 2026 Conversion Redesign Audit And Plan
 
 ### Current Architecture Audit
