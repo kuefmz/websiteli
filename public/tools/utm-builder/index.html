@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Free UTM Link Builder for Small Businesses — Websiteli</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;background:#0f1025;color:#fff}
+.wrap{max-width:880px;margin:0 auto;padding:28px 18px 40px}.badge{display:inline-block;background:#ffd23f;color:#171717;font-weight:800;padding:6px 12px;border-radius:999px;font-size:13px;letter-spacing:.04em}
+h1{font-size:clamp(32px,6vw,56px);line-height:1.02;margin:16px 0 10px}h1 span{color:#7cf7c4}.sub{color:#cfd2ff;font-size:18px;line-height:1.5;max-width:680px}
+.card{background:#fff;color:#17172b;border-radius:24px;padding:22px;margin-top:24px;box-shadow:0 24px 60px rgba(0,0,0,.35)}
+.presets{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 18px}button{cursor:pointer;border:0;border-radius:999px;padding:10px 14px;font-weight:750;background:#ecebff;color:#312e81}button:hover{background:#d9d7ff}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:640px){.grid{grid-template-columns:1fr}}
+label{font-size:13px;font-weight:800;letter-spacing:.02em;text-transform:uppercase;color:#55577a;display:block;margin-bottom:6px}
+input{width:100%;padding:13px 14px;border:2px solid #e2e2f2;border-radius:14px;font-size:16px}input:focus{outline:3px solid #7cf7c4;border-color:#312e81}
+.full{grid-column:1/-1}.hint{font-size:13px;color:#6b6d8a;margin-top:5px;text-transform:none;letter-spacing:0;font-weight:500}
+.out{background:#11122b;color:#a7ffd9;border-radius:16px;padding:16px;word-break:break-all;font-family:ui-monospace,Menlo,monospace;font-size:14px;line-height:1.55;min-height:56px;margin-top:18px}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}.primary{background:#ff5c8a;color:#fff;padding:14px 20px;font-size:16px}.primary:hover{background:#e94a78}.ghost{background:#17172b;color:#fff;padding:14px 20px}
+#msg{font-weight:700;color:#087f5b;min-height:22px;margin-top:10px}.warn{color:#b45309!important}
+.cta{margin-top:22px;background:linear-gradient(120deg,#312e81,#7c3aed);border-radius:24px;padding:24px}.cta h2{margin:0 0 8px;font-size:26px}.cta p{color:#e6e4ff;line-height:1.55}.cta a{display:inline-block;background:#ffd23f;color:#171717;text-decoration:none;font-weight:850;padding:13px 18px;border-radius:999px}
+small{display:block;color:#9ea1c9;margin-top:16px;line-height:1.5}
+</style></head><body><main class="wrap">
+<span class="badge">FREE · NO SIGN-UP · BY WEBSITELI</span>
+<h1>Know which post brings <span>real enquiries.</span></h1>
+<p class="sub">Build a clean campaign link in 20 seconds. Use one for Instagram, one for your Google profile, one for a flyer QR code — then see in analytics which one actually worked.</p>
+<section class="card" aria-label="UTM builder">
+<div class="presets" id="presets">
+<button data-s="instagram" data-m="social">Instagram</button>
+<button data-s="facebook" data-m="social">Facebook</button>
+<button data-s="google" data-m="organic">Google profile</button>
+<button data-s="flyer" data-m="qr">Flyer QR code</button>
+<button data-s="newsletter" data-m="email">Newsletter</button>
+<button data-s="whatsapp" data-m="message">WhatsApp</button>
+</div>
+<div class="grid">
+<div class="full"><label for="url">Your website page</label><input id="url" value="https://yourbusiness.ch/booking" inputmode="url"></div>
+<div><label for="source">Source <span class="hint">where it appears</span></label><input id="source" value="instagram"></div>
+<div><label for="medium">Medium <span class="hint">channel type</span></label><input id="medium" value="social"></div>
+<div><label for="campaign">Campaign <span class="hint">one initiative</span></label><input id="campaign" value="winter-offer-2026"></div>
+<div><label for="content">Content <span class="hint">optional: which post/button</span></label><input id="content" placeholder="bio-link"></div>
+</div>
+<div class="out" id="out" aria-live="polite"></div>
+<div class="row"><button class="primary" id="copy">Copy my tracked link</button><button class="ghost" id="test">Open link to test</button></div>
+<div id="msg"></div>
+</section>
+<section class="cta"><h2>Tracked the click. But does the page convert?</h2>
+<p>A UTM tells you where visitors came from. It can't fix a slow page, a hidden booking button, or a Google profile that sends people nowhere. Get a free outside view of your website first.</p>
+<a href="https://websiteli.ch/?utm_source=utm-builder&utm_medium=tool&utm_campaign=free-scan">Get my free Website &amp; Market Scan →</a></section>
+<small>Tip: keep values lowercase with hyphens (instagram, not Instagram.com) so your reports don't split into duplicates. Never put names, emails or other personal data in a UTM — links get copied and logged.</small>
+</main>
+<script>
+const $=id=>document.getElementById(id), fields=['url','source','medium','campaign','content'];
+const clean=v=>v.trim().toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'');
+function build(){
+  const msg=$('msg'); let raw=$('url').value.trim();
+  if(raw && !/^https?:\/\//i.test(raw)) raw='https://'+raw;
+  let u; try{u=new URL(raw)}catch(e){$('out').textContent='Enter a valid website address, e.g. yourbusiness.ch/booking';return null}
+  const vals={utm_source:clean($('source').value),utm_medium:clean($('medium').value),utm_campaign:clean($('campaign').value),utm_content:clean($('content').value)};
+  if(!vals.utm_source||!vals.utm_medium||!vals.utm_campaign){$('out').textContent='Source, medium and campaign are the three you need — fill those in.';return null}
+  Object.entries(vals).forEach(([k,v])=>{if(v)u.searchParams.set(k,v);else u.searchParams.delete(k)});
+  $('out').textContent=u.toString();
+  const changed=['source','medium','campaign','content'].some(id=>$(id).value.trim() && $(id).value.trim()!==clean($(id).value));
+  msg.textContent=changed?'Cleaned up to lowercase-with-hyphens so your reports stay tidy.':'';msg.className=changed?'warn':'';
+  return u.toString();
+}
+fields.forEach(id=>$(id).addEventListener('input',build));
+document.querySelectorAll('#presets button').forEach(b=>b.onclick=()=>{$('source').value=b.dataset.s;$('medium').value=b.dataset.m;build()});
+$('copy').onclick=async()=>{const link=build();if(!link)return;try{await navigator.clipboard.writeText(link);$('msg').className='';$('msg').textContent='Copied ✓ Paste it into your bio, post, profile or QR code.'}catch(e){$('msg').textContent='Copy blocked by the browser — select the link above and copy it manually.'}};
+$('test').onclick=()=>{const link=build();if(link)window.open(link,'_blank','noopener')};
+build();
+</script></body></html>
