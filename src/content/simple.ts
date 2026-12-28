@@ -2,7 +2,7 @@ import type { LocaleCode } from "./locales";
 
 // The value proposition, in words a five-year-old understands.
 // Home, services, about, contact, header and footer all read from here, so the
-// offer is described once per language. Order of offers: website, IT help, AI.
+// offer is described once per language. Order of offers: website and marketing, IT help, AI.
 
 type Item = { title: string; text: string };
 
@@ -12,6 +12,7 @@ export type SimpleOffer = {
   list: string[];
   grownUp: string;
   link: string;
+  secondLink?: string;
 };
 
 export type SimpleContent = {
@@ -31,21 +32,21 @@ export type SimpleContent = {
   faq: { title: string; items: { question: string; answer: string }[] };
   end: { title: string; text: string; cta: string; or: string };
   services: { title: string; packages: string; all: string };
-  needs: { it: string; ai: string };
+  needs: { marketing: string; it: string; ai: string };
 };
 
 const en: SimpleContent = {
   seo: {
-    title: "Websites, IT Support and AI for Small Businesses in Switzerland | Websiteli",
+    title: "Websites, Marketing, IT and AI for Small Businesses in Switzerland | Websiteli",
     description:
-      "You run your business. We do the computer stuff: we build your website, look after your IT and set up AI for the boring jobs. Based in Switzerland.",
+      "You run your business. We do the computer stuff: we build your website, get you seen, look after your IT and set up AI for the boring jobs. Based in Switzerland.",
   },
   business:
-    "Swiss IT partner for small businesses: websites, IT support for email, domains, accounts and backups, and AI services that take over repetitive work.",
+    "Swiss IT partner for small businesses: websites, marketing, IT support for email, domains, accounts and backups, and AI services that take over repetitive work.",
   nav: { what: "What we do", work: "Our work", check: "Free website check", cta: "Talk to us" },
   hero: {
     title: ["You run your business.", "We do the computer stuff."],
-    text: "We build your website. We help when your tech acts up. And we teach AI to do your boring jobs.",
+    text: "We build your website and get you seen. We help when your tech acts up. And we teach AI to do your boring jobs.",
     cta: "Tell us what you need",
     work: "See what we’ve made",
   },
@@ -54,7 +55,8 @@ const en: SimpleContent = {
     hint: "Tick it off. We’ll take it.",
     items: [
       { worry: "We need a website", answer: "We build it and put it online." },
-      { worry: "Google doesn’t know us", answer: "We set up your site so Google can read it." },
+      { worry: "Google doesn’t know us", answer: "We set up your site and your Google profile, so people find you." },
+      { worry: "No time for Instagram", answer: "We set it up and look after it." },
       { worry: "Email is broken. Again.", answer: "We fix it, then keep an eye on it." },
       { worry: "Who has the password??", answer: "We sort your accounts. They stay yours." },
       { worry: "Same question, 20 times a day", answer: "AI writes the answer. You press send." },
@@ -67,11 +69,12 @@ const en: SimpleContent = {
   grownUps: "Grown-ups call it",
   offers: [
     {
-      title: "We build your website.",
-      text: "It’s your shop window on the internet. People see what you do and how to reach you.",
-      list: ["Looks good on every phone", "Has a button to call, write or book", "Belongs to you, not to us"],
-      grownUp: "web design, web development, SEO basics, online booking, maintenance",
+      title: "We build your website and get you seen.",
+      text: "It’s your shop window on the internet. People see what you do and how to reach you. Then we help people find it.",
+      list: ["Looks good on every phone", "Has a button to call, write or book", "Google, Instagram and Facebook, run for you", "Belongs to you, not to us"],
+      grownUp: "web design, web development, SEO basics, online booking, maintenance, marketing, social media, Google Business Profile",
       link: "More about websites",
+      secondLink: "More about marketing",
     },
     {
       title: "We look after your computer stuff.",
@@ -124,7 +127,7 @@ const en: SimpleContent = {
       { question: "What does it cost?", answer: "That depends on what you need. We look first and send you the price in writing. Nothing starts before you say yes." },
       { question: "Is it really mine?", answer: "Yes. The website, the domain and the accounts belong to you. If you leave, you take them with you." },
       { question: "Will a robot talk to my customers?", answer: "Only if you want that. Usually AI writes a draft and a person reads it before it goes out." },
-      { question: "I already have a website. Can you still help?", answer: "Yes. We can fix it, look after it or make a new one. Or we only help with IT or AI." },
+      { question: "I already have a website. Can you still help?", answer: "Yes. We can fix it, look after it or make a new one. Or we only help with marketing, IT or AI." },
     ],
   },
   end: {
@@ -133,22 +136,22 @@ const en: SimpleContent = {
     cta: "Write to us",
     or: "or on WhatsApp",
   },
-  services: { title: "Websites, IT help and AI.", packages: "Ready-made packages", all: "The whole list, in grown-up words" },
-  needs: { it: "Help with IT", ai: "Help with AI" },
+  services: { title: "Websites, marketing, IT help and AI.", packages: "Ready-made packages", all: "The whole list, in grown-up words" },
+  needs: { marketing: "Help with marketing", it: "Help with IT", ai: "Help with AI" },
 };
 
 const de: SimpleContent = {
   seo: {
-    title: "Websites, IT-Support und KI für KMU in der Schweiz | Websiteli",
+    title: "Websites, Marketing, IT und KI für KMU in der Schweiz | Websiteli",
     description:
-      "Sie führen Ihr Geschäft. Wir machen den Computerkram: Website bauen, IT betreuen und KI für die langweiligen Aufgaben einrichten. Aus der Schweiz.",
+      "Sie führen Ihr Geschäft. Wir machen den Computerkram: Website bauen, Marketing und IT betreuen und KI für die langweiligen Aufgaben einrichten. Aus der Schweiz.",
   },
   business:
-    "Schweizer IT-Partner für KMU: Websites, IT-Support für E-Mail, Domains, Konten und Backups sowie KI-Lösungen für wiederkehrende Aufgaben.",
+    "Schweizer IT-Partner für KMU: Websites, Marketing, IT-Support für E-Mail, Domains, Konten und Backups sowie KI-Lösungen für wiederkehrende Aufgaben.",
   nav: { what: "Was wir machen", work: "Unsere Arbeit", check: "Gratis Website-Check", cta: "Schreiben Sie uns" },
   hero: {
     title: ["Sie führen Ihr Geschäft.", "Wir machen den Computerkram."],
-    text: "Wir bauen Ihre Website. Wir helfen, wenn die Technik spinnt. Und wir bringen der KI Ihre langweiligen Aufgaben bei.",
+    text: "Wir bauen Ihre Website und machen Sie bekannt. Wir helfen, wenn die Technik spinnt. Und wir bringen der KI Ihre langweiligen Aufgaben bei.",
     cta: "Sagen Sie uns, was Sie brauchen",
     work: "Das haben wir gemacht",
   },
@@ -157,7 +160,8 @@ const de: SimpleContent = {
     hint: "Abhaken. Wir übernehmen.",
     items: [
       { worry: "Wir brauchen eine Website", answer: "Wir bauen sie und stellen sie online." },
-      { worry: "Google kennt uns nicht", answer: "Wir richten die Seite so ein, dass Google sie lesen kann." },
+      { worry: "Google kennt uns nicht", answer: "Wir richten Ihre Website und Ihr Google-Profil ein, damit man Sie findet." },
+      { worry: "Keine Zeit für Instagram", answer: "Wir richten es ein und betreuen es." },
       { worry: "E-Mail geht nicht. Wieder.", answer: "Wir flicken es und behalten es im Auge." },
       { worry: "Wer hat das Passwort??", answer: "Wir ordnen Ihre Konten. Sie gehören Ihnen." },
       { worry: "20-mal am Tag dieselbe Frage", answer: "Die KI schreibt die Antwort. Sie drücken auf Senden." },
@@ -170,11 +174,12 @@ const de: SimpleContent = {
   grownUps: "Erwachsene sagen dazu",
   offers: [
     {
-      title: "Wir bauen Ihre Website.",
-      text: "Sie ist Ihr Schaufenster im Internet. Die Leute sehen, was Sie machen und wie man Sie erreicht.",
-      list: ["Sieht auf jedem Handy gut aus", "Hat einen Knopf zum Anrufen, Schreiben oder Buchen", "Gehört Ihnen, nicht uns"],
-      grownUp: "Webdesign, Webentwicklung, SEO-Grundlagen, Online-Buchung, Wartung",
+      title: "Wir bauen Ihre Website und machen Sie bekannt.",
+      text: "Sie ist Ihr Schaufenster im Internet. Die Leute sehen, was Sie machen und wie man Sie erreicht. Und wir helfen, dass man es findet.",
+      list: ["Sieht auf jedem Handy gut aus", "Hat einen Knopf zum Anrufen, Schreiben oder Buchen", "Google, Instagram und Facebook: eingerichtet und betreut", "Gehört Ihnen, nicht uns"],
+      grownUp: "Webdesign, Webentwicklung, SEO-Grundlagen, Online-Buchung, Wartung, Marketing, Social Media, Google-Unternehmensprofil",
       link: "Mehr über Websites",
+      secondLink: "Mehr über Marketing",
     },
     {
       title: "Wir kümmern uns um Ihren Computerkram.",
@@ -227,7 +232,7 @@ const de: SimpleContent = {
       { question: "Was kostet das?", answer: "Das hängt davon ab, was Sie brauchen. Wir schauen es uns an und schicken Ihnen den Preis schriftlich. Vor Ihrem Ja fangen wir nicht an." },
       { question: "Gehört das wirklich mir?", answer: "Ja. Website, Domain und Konten gehören Ihnen. Wenn Sie gehen, nehmen Sie alles mit." },
       { question: "Redet dann ein Roboter mit meiner Kundschaft?", answer: "Nur wenn Sie das möchten. Meistens schreibt die KI einen Entwurf, und ein Mensch liest ihn, bevor er rausgeht." },
-      { question: "Ich habe schon eine Website. Können Sie trotzdem helfen?", answer: "Ja. Wir können sie flicken, betreuen oder neu machen. Oder wir helfen nur bei IT oder KI." },
+      { question: "Ich habe schon eine Website. Können Sie trotzdem helfen?", answer: "Ja. Wir können sie flicken, betreuen oder neu machen. Oder wir helfen nur bei Marketing, IT oder KI." },
     ],
   },
   end: {
@@ -236,20 +241,20 @@ const de: SimpleContent = {
     cta: "Schreiben Sie uns",
     or: "oder per WhatsApp",
   },
-  services: { title: "Websites, IT-Hilfe und KI.", packages: "Fertige Pakete", all: "Die ganze Liste, in Erwachsenensprache" },
-  needs: { it: "Hilfe mit IT", ai: "Hilfe mit KI" },
+  services: { title: "Websites, Marketing, IT-Hilfe und KI.", packages: "Fertige Pakete", all: "Die ganze Liste, in Erwachsenensprache" },
+  needs: { marketing: "Hilfe mit Marketing", it: "Hilfe mit IT", ai: "Hilfe mit KI" },
 };
 
 const hu: SimpleContent = {
   seo: {
-    title: "Weboldal, IT-segítség és AI kisvállalkozásoknak | Websiteli",
+    title: "Weboldal, marketing, IT-segítség és AI kisvállalkozásoknak | Websiteli",
     description: "Te viszed a céged. Mi intézzük a számítógépes dolgokat: weboldalt készítünk, vigyázunk az IT-ra, és AI-ra bízzuk az unalmas munkát.",
   },
-  business: "Svájci IT-partner kisvállalkozásoknak: weboldalak, IT-támogatás és AI-megoldások az ismétlődő feladatokra.",
+  business: "Svájci IT-partner kisvállalkozásoknak: weboldalak, marketing, IT-támogatás és AI-megoldások az ismétlődő feladatokra.",
   nav: { what: "Mit csinálunk", work: "Munkáink", check: "Ingyenes weboldal-ellenőrzés", cta: "Írj nekünk" },
   hero: {
     title: ["Te viszed a céged.", "Mi intézzük a számítógépes dolgokat."],
-    text: "Elkészítjük a weboldalad. Segítünk, ha a technika rakoncátlankodik. És megtanítjuk az AI-nak az unalmas feladataidat.",
+    text: "Elkészítjük a weboldalad, és segítünk, hogy megtaláljanak. Segítünk, ha a technika rakoncátlankodik. És megtanítjuk az AI-nak az unalmas feladataidat.",
     cta: "Mondd el, mire van szükséged",
     work: "Nézd meg, mit készítettünk",
   },
@@ -258,7 +263,8 @@ const hu: SimpleContent = {
     hint: "Pipáld ki. Mi elintézzük.",
     items: [
       { worry: "Kell egy weboldal", answer: "Megépítjük és feltesszük a netre." },
-      { worry: "A Google nem ismer minket", answer: "Úgy állítjuk be az oldalt, hogy a Google el tudja olvasni." },
+      { worry: "A Google nem ismer minket", answer: "Beállítjuk az oldaladat és a Google-profilodat, hogy megtaláljanak." },
+      { worry: "Nincs időm az Instagramra", answer: "Beállítjuk és kezeljük helyetted." },
       { worry: "Nem megy az e-mail. Megint.", answer: "Megjavítjuk, aztán figyelünk rá." },
       { worry: "Kinél van a jelszó??", answer: "Rendbe tesszük a fiókjaidat. A tieid maradnak." },
       { worry: "Ugyanaz a kérdés napi 20-szor", answer: "Az AI megírja a választ. Te elküldöd." },
@@ -271,11 +277,12 @@ const hu: SimpleContent = {
   grownUps: "A felnőttek így hívják",
   offers: [
     {
-      title: "Elkészítjük a weboldalad.",
-      text: "Ez a kirakatod az interneten. Az emberek látják, mit csinálsz, és hogyan érnek el.",
-      list: ["Minden telefonon jól néz ki", "Van rajta gomb híváshoz, íráshoz vagy foglaláshoz", "A tiéd, nem a miénk"],
-      grownUp: "webdesign, webfejlesztés, SEO-alapok, online foglalás, karbantartás",
+      title: "Elkészítjük a weboldalad, és segítünk, hogy megtaláljanak.",
+      text: "Ez a kirakatod az interneten. Az emberek látják, mit csinálsz, és hogyan érnek el. Mi pedig segítünk, hogy rátaláljanak.",
+      list: ["Minden telefonon jól néz ki", "Van rajta gomb híváshoz, íráshoz vagy foglaláshoz", "Google, Instagram és Facebook: beállítjuk és kezeljük", "A tiéd, nem a miénk"],
+      grownUp: "webdesign, webfejlesztés, SEO-alapok, online foglalás, karbantartás, marketing, közösségi média, Google Cégprofil",
       link: "Többet a weboldalakról",
+      secondLink: "Többet a marketingről",
     },
     {
       title: "Vigyázunk a számítógépes dolgaidra.",
@@ -329,20 +336,20 @@ const hu: SimpleContent = {
     ],
   },
   end: { title: "Na, mi idegesít?", text: "Egy mondat elég. Megmondjuk, tudunk-e segíteni.", cta: "Írj nekünk", or: "vagy WhatsAppon" },
-  services: { title: "Weboldal, IT-segítség és AI.", packages: "Kész csomagok", all: "A teljes lista, felnőttnyelven" },
-  needs: { it: "Segítség az IT-ban", ai: "Segítség az AI-ban" },
+  services: { title: "Weboldal, marketing, IT-segítség és AI.", packages: "Kész csomagok", all: "A teljes lista, felnőttnyelven" },
+  needs: { marketing: "Segítség a marketingben", it: "Segítség az IT-ban", ai: "Segítség az AI-ban" },
 };
 
 const pl: SimpleContent = {
   seo: {
-    title: "Strony internetowe, pomoc IT i AI dla małych firm | Websiteli",
+    title: "Strony internetowe, marketing, pomoc IT i AI dla małych firm | Websiteli",
     description: "Ty prowadzisz firmę. My ogarniamy komputery: robimy stronę, dbamy o IT i uczymy AI nudnych zadań.",
   },
-  business: "Szwajcarski partner IT dla małych firm: strony internetowe, wsparcie IT i rozwiązania AI do powtarzalnych zadań.",
+  business: "Szwajcarski partner IT dla małych firm: strony internetowe, marketing, wsparcie IT i rozwiązania AI do powtarzalnych zadań.",
   nav: { what: "Co robimy", work: "Nasze prace", check: "Darmowe sprawdzenie strony", cta: "Napisz do nas" },
   hero: {
     title: ["Ty prowadzisz firmę.", "My ogarniamy komputery."],
-    text: "Robimy Twoją stronę. Pomagamy, gdy technika się buntuje. I uczymy AI Twoich nudnych zadań.",
+    text: "Robimy Twoją stronę i pomagamy ją znaleźć. Pomagamy, gdy technika się buntuje. I uczymy AI Twoich nudnych zadań.",
     cta: "Powiedz, czego potrzebujesz",
     work: "Zobacz, co zrobiliśmy",
   },
@@ -351,7 +358,8 @@ const pl: SimpleContent = {
     hint: "Odhacz. My to weźmiemy.",
     items: [
       { worry: "Potrzebujemy strony", answer: "Zbudujemy ją i wstawimy do internetu." },
-      { worry: "Google nas nie zna", answer: "Ustawimy stronę tak, żeby Google umiał ją przeczytać." },
+      { worry: "Google nas nie zna", answer: "Ustawimy stronę i profil w Google, żeby ludzie Cię znaleźli." },
+      { worry: "Brak czasu na Instagram", answer: "Założymy go i będziemy go prowadzić." },
       { worry: "Mail nie działa. Znowu.", answer: "Naprawimy i będziemy mieć na niego oko." },
       { worry: "Kto ma hasło??", answer: "Uporządkujemy Twoje konta. Zostają Twoje." },
       { worry: "To samo pytanie 20 razy dziennie", answer: "AI pisze odpowiedź. Ty klikasz „wyślij”." },
@@ -364,11 +372,12 @@ const pl: SimpleContent = {
   grownUps: "Dorośli mówią na to",
   offers: [
     {
-      title: "Robimy Twoją stronę.",
-      text: "To Twoja witryna sklepowa w internecie. Ludzie widzą, co robisz i jak się z Tobą skontaktować.",
-      list: ["Dobrze wygląda na każdym telefonie", "Ma przycisk: zadzwoń, napisz albo zarezerwuj", "Należy do Ciebie, nie do nas"],
-      grownUp: "projektowanie stron, tworzenie stron, podstawy SEO, rezerwacje online, utrzymanie",
+      title: "Robimy Twoją stronę i pomagamy ją znaleźć.",
+      text: "To Twoja witryna sklepowa w internecie. Ludzie widzą, co robisz i jak się z Tobą skontaktować. A my pomagamy im tam trafić.",
+      list: ["Dobrze wygląda na każdym telefonie", "Ma przycisk: zadzwoń, napisz albo zarezerwuj", "Google, Instagram i Facebook: założone i prowadzone", "Należy do Ciebie, nie do nas"],
+      grownUp: "projektowanie stron, tworzenie stron, podstawy SEO, rezerwacje online, utrzymanie, marketing, media społecznościowe, Profil Firmy w Google",
       link: "Więcej o stronach",
+      secondLink: "Więcej o marketingu",
     },
     {
       title: "Dbamy o Twoje komputerowe sprawy.",
@@ -422,20 +431,20 @@ const pl: SimpleContent = {
     ],
   },
   end: { title: "To co Cię denerwuje?", text: "Wystarczy jedno zdanie. Powiemy, czy umiemy pomóc.", cta: "Napisz do nas", or: "albo na WhatsAppie" },
-  services: { title: "Strony, pomoc IT i AI.", packages: "Gotowe pakiety", all: "Cała lista, w języku dorosłych" },
-  needs: { it: "Pomoc z IT", ai: "Pomoc z AI" },
+  services: { title: "Strony, marketing, pomoc IT i AI.", packages: "Gotowe pakiety", all: "Cała lista, w języku dorosłych" },
+  needs: { marketing: "Pomoc z marketingiem", it: "Pomoc z IT", ai: "Pomoc z AI" },
 };
 
 const es: SimpleContent = {
   seo: {
-    title: "Webs, soporte informático e IA para pequeñas empresas | Websiteli",
+    title: "Webs, marketing, soporte informático e IA para pequeñas empresas | Websiteli",
     description: "Tú llevas tu negocio. Nosotros, lo del ordenador: hacemos tu web, cuidamos tu informática y ponemos la IA a hacer lo aburrido.",
   },
-  business: "Socio informático suizo para pequeñas empresas: webs, soporte informático y servicios de IA para tareas repetitivas.",
+  business: "Socio informático suizo para pequeñas empresas: webs, marketing, soporte informático y servicios de IA para tareas repetitivas.",
   nav: { what: "Qué hacemos", work: "Nuestro trabajo", check: "Revisión web gratis", cta: "Escríbenos" },
   hero: {
     title: ["Tú llevas tu negocio.", "Nosotros, lo del ordenador."],
-    text: "Hacemos tu web. Te ayudamos cuando la tecnología se rebela. Y le enseñamos a la IA tus tareas aburridas.",
+    text: "Hacemos tu web y te damos a conocer. Te ayudamos cuando la tecnología se rebela. Y le enseñamos a la IA tus tareas aburridas.",
     cta: "Cuéntanos qué necesitas",
     work: "Mira lo que hemos hecho",
   },
@@ -444,7 +453,8 @@ const es: SimpleContent = {
     hint: "Márcalo. Nos encargamos.",
     items: [
       { worry: "Necesitamos una web", answer: "La hacemos y la ponemos en internet." },
-      { worry: "Google no nos conoce", answer: "Preparamos tu web para que Google la entienda." },
+      { worry: "Google no nos conoce", answer: "Preparamos tu web y tu perfil de Google para que te encuentren." },
+      { worry: "No tengo tiempo para Instagram", answer: "Lo creamos y lo llevamos por ti." },
       { worry: "El correo no va. Otra vez.", answer: "Lo arreglamos y lo vigilamos." },
       { worry: "¿¿Quién tiene la contraseña??", answer: "Ordenamos tus cuentas. Siguen siendo tuyas." },
       { worry: "La misma pregunta 20 veces al día", answer: "La IA escribe la respuesta. Tú la envías." },
@@ -457,11 +467,12 @@ const es: SimpleContent = {
   grownUps: "Los mayores lo llaman",
   offers: [
     {
-      title: "Hacemos tu web.",
-      text: "Es tu escaparate en internet. La gente ve qué haces y cómo hablar contigo.",
-      list: ["Se ve bien en cualquier móvil", "Tiene un botón para llamar, escribir o reservar", "Es tuya, no nuestra"],
-      grownUp: "diseño web, desarrollo web, SEO básico, reservas online, mantenimiento",
+      title: "Hacemos tu web y te damos a conocer.",
+      text: "Es tu escaparate en internet. La gente ve qué haces y cómo hablar contigo. Y ayudamos a que lo encuentren.",
+      list: ["Se ve bien en cualquier móvil", "Tiene un botón para llamar, escribir o reservar", "Google, Instagram y Facebook: los creamos y los llevamos", "Es tuya, no nuestra"],
+      grownUp: "diseño web, desarrollo web, SEO básico, reservas online, mantenimiento, marketing, redes sociales, Perfil de Empresa en Google",
       link: "Más sobre webs",
+      secondLink: "Más sobre marketing",
     },
     {
       title: "Cuidamos de tus cosas del ordenador.",
@@ -515,20 +526,20 @@ const es: SimpleContent = {
     ],
   },
   end: { title: "Entonces, ¿qué te molesta?", text: "Basta una frase. Te diremos si podemos ayudarte.", cta: "Escríbenos", or: "o por WhatsApp" },
-  services: { title: "Webs, ayuda informática e IA.", packages: "Paquetes ya preparados", all: "La lista completa, en palabras de mayores" },
-  needs: { it: "Ayuda con la informática", ai: "Ayuda con la IA" },
+  services: { title: "Webs, marketing, ayuda informática e IA.", packages: "Paquetes ya preparados", all: "La lista completa, en palabras de mayores" },
+  needs: { marketing: "Ayuda con el marketing", it: "Ayuda con la informática", ai: "Ayuda con la IA" },
 };
 
 const fr: SimpleContent = {
   seo: {
-    title: "Sites web, support informatique et IA pour PME en Suisse | Websiteli",
+    title: "Sites web, marketing, support informatique et IA pour PME en Suisse | Websiteli",
     description: "Vous gérez votre entreprise. On s’occupe de l’informatique : votre site, votre support IT et l’IA pour les tâches ennuyeuses. En Suisse.",
   },
-  business: "Partenaire informatique suisse pour PME : sites web, support IT et services d’IA pour les tâches répétitives.",
+  business: "Partenaire informatique suisse pour PME : sites web, marketing, support IT et services d’IA pour les tâches répétitives.",
   nav: { what: "Ce qu’on fait", work: "Nos réalisations", check: "Analyse gratuite du site", cta: "Écrivez-nous" },
   hero: {
     title: ["Vous gérez votre entreprise.", "On s’occupe de l’informatique."],
-    text: "On crée votre site. On vous aide quand la technique fait des siennes. Et on apprend vos tâches ennuyeuses à l’IA.",
+    text: "On crée votre site et on vous fait connaître. On vous aide quand la technique fait des siennes. Et on apprend vos tâches ennuyeuses à l’IA.",
     cta: "Dites-nous ce qu’il vous faut",
     work: "Voir ce qu’on a fait",
   },
@@ -537,7 +548,8 @@ const fr: SimpleContent = {
     hint: "Cochez. On s’en charge.",
     items: [
       { worry: "Il nous faut un site", answer: "On le crée et on le met en ligne." },
-      { worry: "Google ne nous connaît pas", answer: "On prépare votre site pour que Google puisse le lire." },
+      { worry: "Google ne nous connaît pas", answer: "On prépare votre site et votre fiche Google pour qu’on vous trouve." },
+      { worry: "Pas le temps pour Instagram", answer: "On le crée et on s’en occupe." },
       { worry: "L’e-mail est en panne. Encore.", answer: "On le répare, puis on le surveille." },
       { worry: "Qui a le mot de passe ??", answer: "On range vos comptes. Ils restent à vous." },
       { worry: "La même question 20 fois par jour", answer: "L’IA écrit la réponse. Vous l’envoyez." },
@@ -550,11 +562,12 @@ const fr: SimpleContent = {
   grownUps: "Les grands appellent ça",
   offers: [
     {
-      title: "On crée votre site.",
-      text: "C’est votre vitrine sur internet. Les gens voient ce que vous faites et comment vous joindre.",
-      list: ["Il est beau sur tous les téléphones", "Il a un bouton pour appeler, écrire ou réserver", "Il est à vous, pas à nous"],
-      grownUp: "webdesign, développement web, bases SEO, réservation en ligne, maintenance",
+      title: "On crée votre site et on vous fait connaître.",
+      text: "C’est votre vitrine sur internet. Les gens voient ce que vous faites et comment vous joindre. Et on aide les gens à la trouver.",
+      list: ["Il est beau sur tous les téléphones", "Il a un bouton pour appeler, écrire ou réserver", "Google, Instagram et Facebook : créés et gérés pour vous", "Il est à vous, pas à nous"],
+      grownUp: "webdesign, développement web, bases SEO, réservation en ligne, maintenance, marketing, réseaux sociaux, fiche d’établissement Google",
       link: "En savoir plus sur les sites",
+      secondLink: "En savoir plus sur le marketing",
     },
     {
       title: "On s’occupe de vos soucis d’ordinateur.",
@@ -608,20 +621,20 @@ const fr: SimpleContent = {
     ],
   },
   end: { title: "Alors, qu’est-ce qui vous agace ?", text: "Une phrase suffit. On vous dira si on peut aider.", cta: "Écrivez-nous", or: "ou sur WhatsApp" },
-  services: { title: "Sites web, aide IT et IA.", packages: "Des offres toutes prêtes", all: "La liste complète, avec les mots des grands" },
-  needs: { it: "De l’aide pour l’IT", ai: "De l’aide avec l’IA" },
+  services: { title: "Sites web, marketing, aide IT et IA.", packages: "Des offres toutes prêtes", all: "La liste complète, avec les mots des grands" },
+  needs: { marketing: "De l’aide pour le marketing", it: "De l’aide pour l’IT", ai: "De l’aide avec l’IA" },
 };
 
 const it: SimpleContent = {
   seo: {
-    title: "Siti web, supporto IT e AI per piccole imprese in Svizzera | Websiteli",
+    title: "Siti web, marketing, supporto IT e AI per piccole imprese in Svizzera | Websiteli",
     description: "Tu mandi avanti l’azienda. Al computer pensiamo noi: facciamo il sito, curiamo l’IT e affidiamo all’AI i lavori noiosi. In Svizzera.",
   },
-  business: "Partner IT svizzero per piccole imprese: siti web, supporto informatico e servizi AI per i lavori ripetitivi.",
+  business: "Partner IT svizzero per piccole imprese: siti web, marketing, supporto informatico e servizi AI per i lavori ripetitivi.",
   nav: { what: "Cosa facciamo", work: "I nostri lavori", check: "Controllo gratuito del sito", cta: "Scrivici" },
   hero: {
     title: ["Tu mandi avanti l’azienda.", "Al computer pensiamo noi."],
-    text: "Facciamo il tuo sito. Ti aiutiamo quando la tecnologia fa i capricci. E insegniamo all’AI i tuoi lavori noiosi.",
+    text: "Facciamo il tuo sito e ti facciamo conoscere. Ti aiutiamo quando la tecnologia fa i capricci. E insegniamo all’AI i tuoi lavori noiosi.",
     cta: "Dicci cosa ti serve",
     work: "Guarda cosa abbiamo fatto",
   },
@@ -630,7 +643,8 @@ const it: SimpleContent = {
     hint: "Spuntalo. Ci pensiamo noi.",
     items: [
       { worry: "Ci serve un sito", answer: "Lo facciamo e lo mettiamo online." },
-      { worry: "Google non ci conosce", answer: "Prepariamo il sito in modo che Google lo capisca." },
+      { worry: "Google non ci conosce", answer: "Prepariamo il sito e il profilo Google, così ti trovano." },
+      { worry: "Non ho tempo per Instagram", answer: "Lo creiamo e lo seguiamo noi." },
       { worry: "L’email non va. Di nuovo.", answer: "La sistemiamo e la teniamo d’occhio." },
       { worry: "Chi ha la password??", answer: "Mettiamo in ordine i tuoi account. Restano tuoi." },
       { worry: "La stessa domanda 20 volte al giorno", answer: "L’AI scrive la risposta. Tu la invii." },
@@ -643,11 +657,12 @@ const it: SimpleContent = {
   grownUps: "I grandi lo chiamano",
   offers: [
     {
-      title: "Facciamo il tuo sito.",
-      text: "È la tua vetrina su internet. Le persone vedono cosa fai e come contattarti.",
-      list: ["Si vede bene su ogni telefono", "Ha un pulsante per chiamare, scrivere o prenotare", "È tuo, non nostro"],
-      grownUp: "web design, sviluppo web, basi SEO, prenotazioni online, manutenzione",
+      title: "Facciamo il tuo sito e ti facciamo conoscere.",
+      text: "È la tua vetrina su internet. Le persone vedono cosa fai e come contattarti. E aiutiamo le persone a trovarla.",
+      list: ["Si vede bene su ogni telefono", "Ha un pulsante per chiamare, scrivere o prenotare", "Google, Instagram e Facebook: creati e seguiti da noi", "È tuo, non nostro"],
+      grownUp: "web design, sviluppo web, basi SEO, prenotazioni online, manutenzione, marketing, social media, profilo dell’attività su Google",
       link: "Di più sui siti",
+      secondLink: "Di più sul marketing",
     },
     {
       title: "Ci occupiamo delle tue cose al computer.",
@@ -701,20 +716,20 @@ const it: SimpleContent = {
     ],
   },
   end: { title: "Allora, cosa ti dà fastidio?", text: "Basta una frase. Ti diciamo se possiamo aiutarti.", cta: "Scrivici", or: "o su WhatsApp" },
-  services: { title: "Siti web, aiuto IT e AI.", packages: "Pacchetti già pronti", all: "La lista completa, con le parole dei grandi" },
-  needs: { it: "Aiuto con l’IT", ai: "Aiuto con l’AI" },
+  services: { title: "Siti web, marketing, aiuto IT e AI.", packages: "Pacchetti già pronti", all: "La lista completa, con le parole dei grandi" },
+  needs: { marketing: "Aiuto con il marketing", it: "Aiuto con l’IT", ai: "Aiuto con l’AI" },
 };
 
 const cz: SimpleContent = {
   seo: {
-    title: "Weby, IT pomoc a AI pro malé firmy | Websiteli",
+    title: "Weby, marketing, IT pomoc a AI pro malé firmy | Websiteli",
     description: "Vy vedete firmu. My řešíme počítače: uděláme web, postaráme se o IT a naučíme AI nudné úkoly.",
   },
-  business: "Švýcarský IT partner pro malé firmy: weby, IT podpora a služby AI pro opakující se práci.",
+  business: "Švýcarský IT partner pro malé firmy: weby, marketing, IT podpora a služby AI pro opakující se práci.",
   nav: { what: "Co děláme", work: "Naše práce", check: "Kontrola webu zdarma", cta: "Napište nám" },
   hero: {
     title: ["Vy vedete firmu.", "My řešíme počítače."],
-    text: "Uděláme vám web. Pomůžeme, když technika zlobí. A naučíme AI vaše nudné úkoly.",
+    text: "Uděláme vám web a pomůžeme, aby vás našli. Pomůžeme, když technika zlobí. A naučíme AI vaše nudné úkoly.",
     cta: "Řekněte nám, co potřebujete",
     work: "Podívejte se, co jsme udělali",
   },
@@ -723,7 +738,8 @@ const cz: SimpleContent = {
     hint: "Odškrtněte. Vezmeme to.",
     items: [
       { worry: "Potřebujeme web", answer: "Postavíme ho a dáme na internet." },
-      { worry: "Google nás nezná", answer: "Nastavíme web tak, aby ho Google uměl přečíst." },
+      { worry: "Google nás nezná", answer: "Nastavíme web i profil na Googlu, aby vás lidé našli." },
+      { worry: "Nemám čas na Instagram", answer: "Založíme ho a budeme se o něj starat." },
       { worry: "Nejde e-mail. Zase.", answer: "Opravíme ho a pohlídáme." },
       { worry: "Kdo má heslo??", answer: "Uděláme pořádek v účtech. Zůstanou vaše." },
       { worry: "Stejná otázka 20krát denně", answer: "AI napíše odpověď. Vy ji odešlete." },
@@ -736,11 +752,12 @@ const cz: SimpleContent = {
   grownUps: "Dospělí tomu říkají",
   offers: [
     {
-      title: "Uděláme vám web.",
-      text: "Je to vaše výloha na internetu. Lidé uvidí, co děláte a jak se vám ozvat.",
-      list: ["Vypadá dobře na každém telefonu", "Má tlačítko na zavolání, napsání nebo rezervaci", "Patří vám, ne nám"],
-      grownUp: "webdesign, vývoj webu, základy SEO, online rezervace, údržba",
+      title: "Uděláme vám web a pomůžeme, aby vás našli.",
+      text: "Je to vaše výloha na internetu. Lidé uvidí, co děláte a jak se vám ozvat. A my pomůžeme, aby ji našli.",
+      list: ["Vypadá dobře na každém telefonu", "Má tlačítko na zavolání, napsání nebo rezervaci", "Google, Instagram a Facebook: založíme je a staráme se o ně", "Patří vám, ne nám"],
+      grownUp: "webdesign, vývoj webu, základy SEO, online rezervace, údržba, marketing, sociální sítě, firemní profil na Googlu",
       link: "Více o webech",
+      secondLink: "Více o marketingu",
     },
     {
       title: "Postaráme se o vaše počítačové věci.",
@@ -794,20 +811,20 @@ const cz: SimpleContent = {
     ],
   },
   end: { title: "Tak co vás štve?", text: "Stačí jedna věta. Řekneme vám, jestli umíme pomoct.", cta: "Napište nám", or: "nebo na WhatsApp" },
-  services: { title: "Weby, IT pomoc a AI.", packages: "Hotové balíčky", all: "Celý seznam, řečí dospělých" },
-  needs: { it: "Pomoc s IT", ai: "Pomoc s AI" },
+  services: { title: "Weby, marketing, IT pomoc a AI.", packages: "Hotové balíčky", all: "Celý seznam, řečí dospělých" },
+  needs: { marketing: "Pomoc s marketingem", it: "Pomoc s IT", ai: "Pomoc s AI" },
 };
 
 const sk: SimpleContent = {
   seo: {
-    title: "Weby, IT pomoc a AI pre malé firmy | Websiteli",
+    title: "Weby, marketing, IT pomoc a AI pre malé firmy | Websiteli",
     description: "Vy vediete firmu. My riešime počítače: urobíme web, postaráme sa o IT a naučíme AI nudné úlohy.",
   },
-  business: "Švajčiarsky IT partner pre malé firmy: weby, IT podpora a služby AI na opakujúcu sa prácu.",
+  business: "Švajčiarsky IT partner pre malé firmy: weby, marketing, IT podpora a služby AI na opakujúcu sa prácu.",
   nav: { what: "Čo robíme", work: "Naša práca", check: "Kontrola webu zdarma", cta: "Napíšte nám" },
   hero: {
     title: ["Vy vediete firmu.", "My riešime počítače."],
-    text: "Urobíme vám web. Pomôžeme, keď technika hnevá. A naučíme AI vaše nudné úlohy.",
+    text: "Urobíme vám web a pomôžeme, aby vás našli. Pomôžeme, keď technika hnevá. A naučíme AI vaše nudné úlohy.",
     cta: "Povedzte nám, čo potrebujete",
     work: "Pozrite si, čo sme urobili",
   },
@@ -816,7 +833,8 @@ const sk: SimpleContent = {
     hint: "Odškrtnite. Vezmeme to.",
     items: [
       { worry: "Potrebujeme web", answer: "Postavíme ho a dáme na internet." },
-      { worry: "Google nás nepozná", answer: "Nastavíme web tak, aby ho Google vedel prečítať." },
+      { worry: "Google nás nepozná", answer: "Nastavíme web aj profil na Googli, aby vás ľudia našli." },
+      { worry: "Nemám čas na Instagram", answer: "Založíme ho a budeme sa oň starať." },
       { worry: "Nejde e-mail. Zase.", answer: "Opravíme ho a postrážime." },
       { worry: "Kto má heslo??", answer: "Urobíme poriadok v účtoch. Zostanú vaše." },
       { worry: "Rovnaká otázka 20-krát denne", answer: "AI napíše odpoveď. Vy ju odošlete." },
@@ -829,11 +847,12 @@ const sk: SimpleContent = {
   grownUps: "Dospelí tomu hovoria",
   offers: [
     {
-      title: "Urobíme vám web.",
-      text: "Je to váš výklad na internete. Ľudia uvidia, čo robíte a ako sa vám ozvať.",
-      list: ["Vyzerá dobre na každom telefóne", "Má tlačidlo na zavolanie, napísanie alebo rezerváciu", "Patrí vám, nie nám"],
-      grownUp: "webdizajn, vývoj webu, základy SEO, online rezervácie, údržba",
+      title: "Urobíme vám web a pomôžeme, aby vás našli.",
+      text: "Je to váš výklad na internete. Ľudia uvidia, čo robíte a ako sa vám ozvať. A my pomôžeme, aby ho našli.",
+      list: ["Vyzerá dobre na každom telefóne", "Má tlačidlo na zavolanie, napísanie alebo rezerváciu", "Google, Instagram a Facebook: založíme ich a staráme sa o ne", "Patrí vám, nie nám"],
+      grownUp: "webdizajn, vývoj webu, základy SEO, online rezervácie, údržba, marketing, sociálne siete, firemný profil na Googli",
       link: "Viac o weboch",
+      secondLink: "Viac o marketingu",
     },
     {
       title: "Postaráme sa o vaše počítačové veci.",
@@ -887,20 +906,20 @@ const sk: SimpleContent = {
     ],
   },
   end: { title: "Tak čo vás hnevá?", text: "Stačí jedna veta. Povieme vám, či vieme pomôcť.", cta: "Napíšte nám", or: "alebo na WhatsApp" },
-  services: { title: "Weby, IT pomoc a AI.", packages: "Hotové balíky", all: "Celý zoznam, rečou dospelých" },
-  needs: { it: "Pomoc s IT", ai: "Pomoc s AI" },
+  services: { title: "Weby, marketing, IT pomoc a AI.", packages: "Hotové balíky", all: "Celý zoznam, rečou dospelých" },
+  needs: { marketing: "Pomoc s marketingom", it: "Pomoc s IT", ai: "Pomoc s AI" },
 };
 
 const pt: SimpleContent = {
   seo: {
-    title: "Sites, apoio informático e IA para pequenas empresas | Websiteli",
+    title: "Sites, marketing, apoio informático e IA para pequenas empresas | Websiteli",
     description: "Você gere o negócio. Nós tratamos dos computadores: criamos o site, cuidamos da informática e pomos a IA a fazer o aborrecido.",
   },
-  business: "Parceiro informático suíço para pequenas empresas: sites, apoio informático e serviços de IA para tarefas repetitivas.",
+  business: "Parceiro informático suíço para pequenas empresas: sites, marketing, apoio informático e serviços de IA para tarefas repetitivas.",
   nav: { what: "O que fazemos", work: "O nosso trabalho", check: "Análise gratuita do site", cta: "Escreva-nos" },
   hero: {
     title: ["Você gere o negócio.", "Nós tratamos dos computadores."],
-    text: "Criamos o seu site. Ajudamos quando a tecnologia faz birra. E ensinamos à IA as suas tarefas aborrecidas.",
+    text: "Criamos o seu site e damos a conhecer o seu negócio. Ajudamos quando a tecnologia faz birra. E ensinamos à IA as suas tarefas aborrecidas.",
     cta: "Diga-nos do que precisa",
     work: "Veja o que já fizemos",
   },
@@ -909,7 +928,8 @@ const pt: SimpleContent = {
     hint: "Assinale. Nós tratamos disso.",
     items: [
       { worry: "Precisamos de um site", answer: "Criamos o site e pomo-lo online." },
-      { worry: "O Google não nos conhece", answer: "Preparamos o site para o Google o conseguir ler." },
+      { worry: "O Google não nos conhece", answer: "Preparamos o site e o perfil no Google para que o encontrem." },
+      { worry: "Sem tempo para o Instagram", answer: "Criamos a conta e tratamos dela." },
       { worry: "O e-mail não funciona. Outra vez.", answer: "Arranjamos e ficamos de olho." },
       { worry: "Quem tem a palavra-passe??", answer: "Arrumamos as suas contas. Continuam suas." },
       { worry: "A mesma pergunta 20 vezes por dia", answer: "A IA escreve a resposta. Você envia." },
@@ -922,11 +942,12 @@ const pt: SimpleContent = {
   grownUps: "Os crescidos chamam-lhe",
   offers: [
     {
-      title: "Criamos o seu site.",
-      text: "É a sua montra na internet. As pessoas veem o que faz e como falar consigo.",
-      list: ["Fica bem em qualquer telemóvel", "Tem um botão para ligar, escrever ou reservar", "É seu, não nosso"],
-      grownUp: "web design, desenvolvimento web, SEO básico, reservas online, manutenção",
+      title: "Criamos o seu site e damos a conhecer o seu negócio.",
+      text: "É a sua montra na internet. As pessoas veem o que faz e como falar consigo. E ajudamos as pessoas a encontrá-la.",
+      list: ["Fica bem em qualquer telemóvel", "Tem um botão para ligar, escrever ou reservar", "Google, Instagram e Facebook: criados e geridos por nós", "É seu, não nosso"],
+      grownUp: "web design, desenvolvimento web, SEO básico, reservas online, manutenção, marketing, redes sociais, Perfil da Empresa no Google",
       link: "Mais sobre sites",
+      secondLink: "Mais sobre marketing",
     },
     {
       title: "Cuidamos das suas coisas de computador.",
@@ -980,20 +1001,20 @@ const pt: SimpleContent = {
     ],
   },
   end: { title: "Então, o que o chateia?", text: "Basta uma frase. Dizemos-lhe se podemos ajudar.", cta: "Escreva-nos", or: "ou pelo WhatsApp" },
-  services: { title: "Sites, ajuda informática e IA.", packages: "Pacotes prontos", all: "A lista completa, em palavras de crescidos" },
-  needs: { it: "Ajuda com informática", ai: "Ajuda com IA" },
+  services: { title: "Sites, marketing, ajuda informática e IA.", packages: "Pacotes prontos", all: "A lista completa, em palavras de crescidos" },
+  needs: { marketing: "Ajuda com marketing", it: "Ajuda com informática", ai: "Ajuda com IA" },
 };
 
 const da: SimpleContent = {
   seo: {
-    title: "Hjemmesider, IT-hjælp og AI til små virksomheder | Websiteli",
+    title: "Hjemmesider, marketing, IT-hjælp og AI til små virksomheder | Websiteli",
     description: "Du driver din virksomhed. Vi klarer computertingene: vi bygger din hjemmeside, passer din IT og lærer AI de kedelige opgaver.",
   },
-  business: "Schweizisk IT-partner for små virksomheder: hjemmesider, IT-support og AI-løsninger til gentagne opgaver.",
+  business: "Schweizisk IT-partner for små virksomheder: hjemmesider, marketing, IT-support og AI-løsninger til gentagne opgaver.",
   nav: { what: "Hvad vi laver", work: "Vores arbejde", check: "Gratis tjek af hjemmesiden", cta: "Skriv til os" },
   hero: {
     title: ["Du driver din virksomhed.", "Vi klarer computertingene."],
-    text: "Vi bygger din hjemmeside. Vi hjælper, når teknikken driller. Og vi lærer AI dine kedelige opgaver.",
+    text: "Vi bygger din hjemmeside og gør dig synlig. Vi hjælper, når teknikken driller. Og vi lærer AI dine kedelige opgaver.",
     cta: "Fortæl os, hvad du mangler",
     work: "Se, hvad vi har lavet",
   },
@@ -1002,7 +1023,8 @@ const da: SimpleContent = {
     hint: "Kryds det af. Vi tager det.",
     items: [
       { worry: "Vi mangler en hjemmeside", answer: "Vi bygger den og lægger den på nettet." },
-      { worry: "Google kender os ikke", answer: "Vi sætter siden op, så Google kan læse den." },
+      { worry: "Google kender os ikke", answer: "Vi sætter din side og din Google-profil op, så folk finder dig." },
+      { worry: "Ingen tid til Instagram", answer: "Vi opretter den og passer den." },
       { worry: "Mailen virker ikke. Igen.", answer: "Vi fikser den og holder øje med den." },
       { worry: "Hvem har adgangskoden??", answer: "Vi rydder op i dine konti. De er stadig dine." },
       { worry: "Samme spørgsmål 20 gange om dagen", answer: "AI skriver svaret. Du trykker send." },
@@ -1015,11 +1037,12 @@ const da: SimpleContent = {
   grownUps: "De voksne kalder det",
   offers: [
     {
-      title: "Vi bygger din hjemmeside.",
-      text: "Den er dit butiksvindue på nettet. Folk ser, hvad du laver, og hvordan de får fat i dig.",
-      list: ["Ser godt ud på alle telefoner", "Har en knap til at ringe, skrive eller booke", "Er din, ikke vores"],
-      grownUp: "webdesign, webudvikling, grundlæggende SEO, onlinebooking, vedligeholdelse",
+      title: "Vi bygger din hjemmeside og gør dig synlig.",
+      text: "Den er dit butiksvindue på nettet. Folk ser, hvad du laver, og hvordan de får fat i dig. Og vi hjælper folk med at finde det.",
+      list: ["Ser godt ud på alle telefoner", "Har en knap til at ringe, skrive eller booke", "Google, Instagram og Facebook: oprettet og passet", "Er din, ikke vores"],
+      grownUp: "webdesign, webudvikling, grundlæggende SEO, onlinebooking, vedligeholdelse, marketing, sociale medier, Google-virksomhedsprofil",
       link: "Mere om hjemmesider",
+      secondLink: "Mere om marketing",
     },
     {
       title: "Vi passer dine computerting.",
@@ -1073,20 +1096,20 @@ const da: SimpleContent = {
     ],
   },
   end: { title: "Så, hvad irriterer dig?", text: "Én sætning er nok. Vi siger, om vi kan hjælpe.", cta: "Skriv til os", or: "eller på WhatsApp" },
-  services: { title: "Hjemmesider, IT-hjælp og AI.", packages: "Færdige pakker", all: "Hele listen, på voksensprog" },
-  needs: { it: "Hjælp til IT", ai: "Hjælp til AI" },
+  services: { title: "Hjemmesider, marketing, IT-hjælp og AI.", packages: "Færdige pakker", all: "Hele listen, på voksensprog" },
+  needs: { marketing: "Hjælp til marketing", it: "Hjælp til IT", ai: "Hjælp til AI" },
 };
 
 const nl: SimpleContent = {
   seo: {
-    title: "Websites, IT-hulp en AI voor kleine bedrijven | Websiteli",
+    title: "Websites, marketing, IT-hulp en AI voor kleine bedrijven | Websiteli",
     description: "Jij runt je bedrijf. Wij doen het computergedoe: we bouwen je website, zorgen voor je IT en leren AI de saaie klusjes.",
   },
-  business: "Zwitserse IT-partner voor kleine bedrijven: websites, IT-ondersteuning en AI-diensten voor terugkerend werk.",
+  business: "Zwitserse IT-partner voor kleine bedrijven: websites, marketing, IT-ondersteuning en AI-diensten voor terugkerend werk.",
   nav: { what: "Wat we doen", work: "Ons werk", check: "Gratis websitecheck", cta: "Schrijf ons" },
   hero: {
     title: ["Jij runt je bedrijf.", "Wij doen het computergedoe."],
-    text: "We bouwen je website. We helpen als de techniek kuren heeft. En we leren AI jouw saaie klusjes.",
+    text: "We bouwen je website en zorgen dat je gezien wordt. We helpen als de techniek kuren heeft. En we leren AI jouw saaie klusjes.",
     cta: "Vertel ons wat je nodig hebt",
     work: "Bekijk wat we maakten",
   },
@@ -1095,7 +1118,8 @@ const nl: SimpleContent = {
     hint: "Vink het af. Wij pakken het op.",
     items: [
       { worry: "We hebben een website nodig", answer: "We bouwen hem en zetten hem online." },
-      { worry: "Google kent ons niet", answer: "We richten je site zo in dat Google hem kan lezen." },
+      { worry: "Google kent ons niet", answer: "We regelen je site en je Google-profiel, zodat mensen je vinden." },
+      { worry: "Geen tijd voor Instagram", answer: "We maken het aan en houden het bij." },
       { worry: "De mail doet het niet. Alweer.", answer: "We maken het en houden het in de gaten." },
       { worry: "Wie heeft het wachtwoord??", answer: "We ordenen je accounts. Ze blijven van jou." },
       { worry: "20 keer per dag dezelfde vraag", answer: "AI schrijft het antwoord. Jij verstuurt het." },
@@ -1108,11 +1132,12 @@ const nl: SimpleContent = {
   grownUps: "Grote mensen noemen dat",
   offers: [
     {
-      title: "We bouwen je website.",
-      text: "Het is je etalage op internet. Mensen zien wat je doet en hoe ze je bereiken.",
-      list: ["Ziet er goed uit op elke telefoon", "Heeft een knop om te bellen, schrijven of boeken", "Is van jou, niet van ons"],
-      grownUp: "webdesign, webontwikkeling, SEO-basis, online boeken, onderhoud",
+      title: "We bouwen je website en zorgen dat je gezien wordt.",
+      text: "Het is je etalage op internet. Mensen zien wat je doet en hoe ze je bereiken. En wij helpen mensen hem te vinden.",
+      list: ["Ziet er goed uit op elke telefoon", "Heeft een knop om te bellen, schrijven of boeken", "Google, Instagram en Facebook: aangemaakt en bijgehouden", "Is van jou, niet van ons"],
+      grownUp: "webdesign, webontwikkeling, SEO-basis, online boeken, onderhoud, marketing, sociale media, Google-bedrijfsprofiel",
       link: "Meer over websites",
+      secondLink: "Meer over marketing",
     },
     {
       title: "We zorgen voor je computerspullen.",
@@ -1166,20 +1191,20 @@ const nl: SimpleContent = {
     ],
   },
   end: { title: "Dus, waar baal je van?", text: "Eén zin is genoeg. We zeggen of we kunnen helpen.", cta: "Schrijf ons", or: "of via WhatsApp" },
-  services: { title: "Websites, IT-hulp en AI.", packages: "Kant-en-klare pakketten", all: "De hele lijst, in grotemensentaal" },
-  needs: { it: "Hulp met IT", ai: "Hulp met AI" },
+  services: { title: "Websites, marketing, IT-hulp en AI.", packages: "Kant-en-klare pakketten", all: "De hele lijst, in grotemensentaal" },
+  needs: { marketing: "Hulp met marketing", it: "Hulp met IT", ai: "Hulp met AI" },
 };
 
 const ja: SimpleContent = {
   seo: {
-    title: "小さな会社のためのWebサイト・ITサポート・AI | Websiteli",
-    description: "あなたはお仕事を。パソコンのことは私たちが。Webサイト制作、ITサポート、退屈な作業をこなすAIをお手伝いします。",
+    title: "小さな会社のためのWebサイト・マーケティング・ITサポート・AI | Websiteli",
+    description: "あなたはお仕事を。パソコンのことは私たちが。Webサイト制作、マーケティング、ITサポート、退屈な作業をこなすAIをお手伝いします。",
   },
   business: "小規模事業者のためのスイスのITパートナー。Webサイト制作、ITサポート、くり返し作業のためのAIサービス。",
   nav: { what: "できること", work: "制作実績", check: "無料サイトチェック", cta: "相談する" },
   hero: {
     title: ["あなたはお仕事を。", "パソコンのことは私たちが。"],
-    text: "Webサイトを作ります。機械の調子が悪いときに助けます。そして、退屈な作業をAIに教えます。",
+    text: "Webサイトを作り、見つけてもらえるようにします。機械の調子が悪いときに助けます。そして、退屈な作業をAIに教えます。",
     cta: "困りごとを話す",
     work: "作ったものを見る",
   },
@@ -1188,7 +1213,8 @@ const ja: SimpleContent = {
     hint: "チェックしてください。引き受けます。",
     items: [
       { worry: "Webサイトがほしい", answer: "作って、公開します。" },
-      { worry: "Googleに知られていない", answer: "Googleが読めるようにサイトを整えます。" },
+      { worry: "Googleに知られていない", answer: "サイトとGoogleのお店情報を整えて、見つけてもらえるようにします。" },
+      { worry: "Instagramの時間がない", answer: "作って、運用もお引き受けします。" },
       { worry: "メールが動かない。また。", answer: "直して、そのあとも見守ります。" },
       { worry: "パスワードは誰が？？", answer: "アカウントを整理します。持ち主はあなたです。" },
       { worry: "同じ質問が1日20回", answer: "AIが返事を書きます。あなたは送るだけ。" },
@@ -1201,11 +1227,12 @@ const ja: SimpleContent = {
   grownUps: "大人の言葉では",
   offers: [
     {
-      title: "Webサイトを作ります。",
-      text: "インターネットの中の、あなたのお店の窓です。何をしているか、どう連絡するかが分かります。",
-      list: ["どのスマホでも見やすい", "電話・メール・予約のボタンがある", "私たちのものではなく、あなたのもの"],
-      grownUp: "Webデザイン、Web開発、SEOの基本、オンライン予約、保守",
+      title: "サイトを作り、広めます。",
+      text: "インターネットの中の、あなたのお店の窓です。何をしているか、どう連絡するかが分かります。見つけてもらうお手伝いもします。",
+      list: ["どのスマホでも見やすい", "電話・メール・予約のボタンがある", "Google・Instagram・Facebookの開設と運用", "私たちのものではなく、あなたのもの"],
+      grownUp: "Webデザイン、Web開発、SEOの基本、オンライン予約、保守、マーケティング、SNS運用、Googleビジネスプロフィール",
       link: "Webサイトについて",
+      secondLink: "マーケティングについて",
     },
     {
       title: "パソコンまわりの面倒を見ます。",
@@ -1259,8 +1286,8 @@ const ja: SimpleContent = {
     ],
   },
   end: { title: "さて、何に困っていますか？", text: "ひとことで大丈夫です。お手伝いできるかどうかお伝えします。", cta: "メッセージを送る", or: "WhatsAppでも" },
-  services: { title: "Webサイト、ITサポート、AI。", packages: "用意してあるプラン", all: "大人の言葉での全リスト" },
-  needs: { it: "ITの相談", ai: "AIの相談" },
+  services: { title: "Webサイト、マーケティング、ITサポート、AI。", packages: "用意してあるプラン", all: "大人の言葉での全リスト" },
+  needs: { marketing: "マーケティングの相談", it: "ITの相談", ai: "AIの相談" },
 };
 
 const simple: Record<LocaleCode, SimpleContent> = { en, de, hu, pl, es, fr, it, cz, sk, pt, da, nl, ja };

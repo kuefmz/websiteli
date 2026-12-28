@@ -3,7 +3,7 @@
 Read this before changing how the site looks or sounds.
 
 ## The offer
-"You run your business. We do the computer stuff." Three things, always in this order: we build your website, we look after your computer stuff (IT partner), we teach AI your boring jobs. All offer wording lives in `src/content/simple.ts`, once per language. A five-year-old should understand it. The technical names follow under "Grown-ups call it", for buyers and search engines.
+"You run your business. We do the computer stuff." Three things, always in this order: we build your website and get you seen (marketing and business accounts belong here, not in a fourth offer), we look after your computer stuff (IT partner), we teach AI your boring jobs. All offer wording lives in `src/content/simple.ts`, once per language. A five-year-old should understand it. The technical names follow under "Grown-ups call it", for buyers and search engines.
 
 ## Voice
 Short sentences. Say what happens. No tech words outside "Grown-ups call it". No invented customers, numbers or quotes. Prices are promised in writing, never shown on the site.

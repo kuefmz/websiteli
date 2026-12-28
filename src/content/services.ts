@@ -1,6 +1,6 @@
 import type { PackageKey } from "../config/pricing";
 
-export const serviceCategoryIds = ["websites", "it", "automation", "ai", "custom-software"] as const;
+export const serviceCategoryIds = ["websites", "marketing", "it", "automation", "ai", "custom-software"] as const;
 export type ServiceCategoryId = (typeof serviceCategoryIds)[number];
 
 export type ServicePage = {
@@ -14,7 +14,7 @@ export type ServicePage = {
   benefits: string[];
   idealClients: string[];
   technologies: string[];
-  packageKey: PackageKey | "itPartner";
+  packageKey: PackageKey | "itPartner" | "marketing";
   investment: string;
   relatedServices: string[];
 };
@@ -34,6 +34,12 @@ export const serviceCategoryDetails: Record<
     summary:
       "Business websites, landing pages, multilingual sites, SEO foundations and maintenance for companies that need a credible owned presence.",
     process: ["Clarify the offer and page structure", "Design and build a responsive website", "Connect forms, analytics and SEO basics", "Launch, monitor and improve"],
+  },
+  marketing: {
+    eyebrow: "Marketing",
+    title: "People can only visit you if they can find you.",
+    summary: "Google, Instagram, Facebook and LinkedIn accounts, set up in your name and managed for you.",
+    process: ["Tell us what you already have", "We set up what is missing, in your name", "We connect it all to your website", "We look after it and you decide what goes out"],
   },
   it: {
     eyebrow: "IT help",
@@ -225,6 +231,21 @@ export const services: ServicePage[] = [
     packageKey: "websiteMaintenance",
     investment: "Best matched to Website Maintenance, priced monthly after scope and platform review.",
     relatedServices: ["business-websites", "website-redesign", "seo-optimization"],
+  },
+  {
+    slug: "business-accounts-marketing",
+    title: "Marketing and Business Accounts",
+    shortTitle: "Marketing",
+    category: "marketing",
+    description: "We set up your business accounts, such as Google, Instagram, Facebook and LinkedIn, and look after them so people can find you.",
+    problem: "Half your accounts don't exist, the other half show the old opening hours, and nobody has time to look after them.",
+    solution: "We open the accounts you need, fill them in properly, connect them to your website and manage them for you. You decide what goes out.",
+    benefits: ["People find you on Google and the map", "The same correct details everywhere", "Accounts in your name", "Someone who looks after them"],
+    idealClients: ["Shops, practices and studios", "New businesses", "Owners without time for social media"],
+    technologies: ["Google Business Profile", "Instagram", "Facebook", "LinkedIn", "Google Analytics"],
+    packageKey: "marketing",
+    investment: "It depends on how many accounts you need and how much we manage. You get the price in writing first.",
+    relatedServices: ["business-websites", "seo-optimization", "landing-pages", "ai-content-pipelines"],
   },
   {
     slug: "it-partner",
@@ -772,6 +793,7 @@ export const serviceSlugs = services.map((service) => service.slug);
 
 export const featuredServiceSlugs = [
   "business-websites",
+  "business-accounts-marketing",
   "it-partner",
   "ai-chatbots",
   "business-automation",

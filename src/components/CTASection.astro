@@ -177,6 +177,7 @@ const formUi = content?.ui?.form ?? {
         <select name="project" data-package-select>
           <option value="notSpecified">…</option>
           {packageOptions.map((item) => <option value={item.key}>{localizedPackageNames[item.key] ?? item.name}</option>)}
+          <option value="marketing">{simple.needs.marketing}</option>
           <option value="itPartner">{simple.needs.it}</option>
           <option value="aiServices">{simple.needs.ai}</option>
           <option value="custom">{formUi.custom}</option>

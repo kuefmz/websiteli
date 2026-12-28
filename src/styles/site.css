@@ -196,6 +196,8 @@ p { text-wrap: pretty; }
 .all-services li a:hover { text-decoration: underline; text-decoration-color: var(--spark); text-decoration-thickness: 2px; }
 .all-services { padding-bottom: 88px; }
 
+.offer-copy .plain-link + .plain-link { margin-left: 20px; }
+@media (max-width: 600px) { .offer-copy .plain-link + .plain-link { margin-left: 0; } }
 .industry-links { padding-bottom: 96px; }
 .industry-links h2 { font-size: var(--l); }
 .industry-links ul { display: flex; flex-wrap: wrap; gap: 4px 24px; margin: 16px 0 0; padding: 0; list-style: none; }

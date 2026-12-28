@@ -28,6 +28,7 @@ const kinds = ["web", "it", "ai"];
               <strong>{s.grownUps}:</strong> {offer.grownUp}{locale === "ja" ? "。" : "."}
             </p>
             <a class="plain-link" href={hrefs[index]} data-track-event="service_card_click" data-track-label={kinds[index]}>{offer.link}</a>
+            {offer.secondLink && <a class="plain-link" href={`/${locale}/services/business-accounts-marketing/`} data-track-event="service_card_click" data-track-label="marketing">{offer.secondLink}</a>}
           </div>
 
           {index === 0 && (

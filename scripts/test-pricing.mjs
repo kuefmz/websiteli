@@ -121,7 +121,7 @@ test("localized pages include inquiry attribution without browser pricing", asyn
   assert.match(englishHome, /campaign_landing/);
   assert.match(englishHome, /websiteliShowAttribution/);
   assert.match(englishHome, /landing_page/);
-  assert.match(englishHome, /We build your website\./);
+  assert.match(englishHome, /We build your website and get you seen\./);
   assert.match(englishHome, /We look after your computer stuff\./);
   assert.match(englishHome, /We teach AI your boring jobs\./);
 });
@@ -223,6 +223,7 @@ test("lead forms preserve source, demo, and project metadata", async () => {
   assert.match(contact, /<option value="digitalAudit">Website Review<\/option>/);
 
   assert.match(englishHome, /href="\/en\/contact\/"/);
+  assert.match(contact, /<option value="marketing">/);
   assert.match(contact, /<option value="itPartner">/);
   assert.match(contact, /<option value="aiServices">/);
   assert.match(portfolio, /shopify/i);
