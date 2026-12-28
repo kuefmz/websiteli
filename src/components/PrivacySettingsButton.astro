@@ -1,0 +1,10 @@
+---
+const de = Astro.props.lang === "de";
+---
+
+<button class="analytics-settings" type="button" data-analytics-settings>{de ? "Datenschutzeinstellungen" : "Privacy settings"}</button>
+
+<style>
+  .analytics-settings { min-height: 44px; padding: 0; border: 0; background: none; color: inherit; font: inherit; font-size: 1rem; text-align: left; cursor: pointer; }
+  .analytics-settings:hover { text-decoration: underline; }
+</style>

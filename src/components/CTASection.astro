@@ -1,6 +1,7 @@
 ---
 import { getPackageLabels } from "../config/packageLabels";
 import { packageKeyByName } from "../config/pricing";
+import { getSimpleContent, whatsapp } from "../content/simple";
 
 interface Props {
   content?: any;
@@ -13,6 +14,7 @@ const contact = content?.contact ?? {
   text: "We will reply with a simple suggestion and clear next steps.",
   button: "Send request",
 };
+const simple = getSimpleContent(content?.locale ?? "en");
 const packages = content?.packages ?? [
   { name: "Digital Foundation" },
   { name: "Growth Setup" },
@@ -115,9 +117,9 @@ const formUi = content?.ui?.form ?? {
 <section class="cta section-shell" id="contact">
   <div class="cta-panel">
     <div>
-      <p class="eyebrow">{contact.eyebrow}</p>
-      <h2>{contact.title}</h2>
-      <p>{contact.text}</p>
+      <h2>{simple.end.title}</h2>
+      <p>{simple.end.text}</p>
+      <p class="contact-direct"><a href="mailto:info@websiteli.ch">info@websiteli.ch</a><br /><a href={whatsapp.url} target="_blank" rel="noopener">WhatsApp {whatsapp.number}</a></p>
     </div>
     <form
       class="contact-form"
@@ -173,7 +175,10 @@ const formUi = content?.ui?.form ?? {
       <label>
         {formUi.project}
         <select name="project" data-package-select>
+          <option value="notSpecified">…</option>
           {packageOptions.map((item) => <option value={item.key}>{localizedPackageNames[item.key] ?? item.name}</option>)}
+          <option value="itPartner">{simple.needs.it}</option>
+          <option value="aiServices">{simple.needs.ai}</option>
           <option value="custom">{formUi.custom}</option>
         </select>
       </label>
@@ -197,6 +202,17 @@ const formUi = content?.ui?.form ?? {
   const form = document.querySelector("[data-lead-form]");
   const status = document.querySelector("[data-form-status]");
   let formStarted = false;
+
+  // Worries ticked on the homepage note arrive here as a ready-made message.
+  try {
+    const worries = sessionStorage.getItem("websiteli_worries");
+    const message = form?.querySelector("textarea[name='message']");
+    if (worries && message && !message.value) {
+      message.value = worries;
+      form.querySelector("[data-package-select]").value = "custom";
+      sessionStorage.removeItem("websiteli_worries");
+    }
+  } catch {}
 
   function getFormString(formData, key) {
     return String(formData.get(key) || "").trim();

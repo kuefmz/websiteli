@@ -121,8 +121,9 @@ test("localized pages include inquiry attribution without browser pricing", asyn
   assert.match(englishHome, /campaign_landing/);
   assert.match(englishHome, /websiteliShowAttribution/);
   assert.match(englishHome, /landing_page/);
-  assert.match(englishHome, /Services &amp; Pricing/);
-  assert.match(englishHome, /Website maintenance/i);
+  assert.match(englishHome, /We build your website\./);
+  assert.match(englishHome, /We look after your computer stuff\./);
+  assert.match(englishHome, /We teach AI your boring jobs\./);
 });
 
 test("root page redirects to the localized English site", async () => {
@@ -221,9 +222,11 @@ test("lead forms preserve source, demo, and project metadata", async () => {
   assert.match(contact, /gclid/);
   assert.match(contact, /<option value="digitalAudit">Website Review<\/option>/);
 
-  assert.match(englishHome, /package=digitalAudit/);
+  assert.match(englishHome, /href="\/en\/contact\/"/);
+  assert.match(contact, /<option value="itPartner">/);
+  assert.match(contact, /<option value="aiServices">/);
   assert.match(portfolio, /shopify/i);
-  assert.match(portfolio, /package=digitalAudit(?:&amp;|&#38;)project=/);
+  assert.match(portfolio, /package=digitalFoundation(?:&amp;|&#38;)relatedProject=/);
 });
 
 test("newsletter signup posts to the static Google Apps Script endpoint", async () => {
@@ -305,7 +308,7 @@ test("blog is localized and article pages include conversion and sharing UX", as
   assert.match(germanArticle, /https:\/\/www\.pinterest\.com\/pin\/create\/button/);
   assert.match(germanArticle, /data-copy-link=/);
   assert.doesNotMatch(germanArticle, /Related Websiteli pages|Verwandte Websiteli-Seiten/);
-  assert.match(germanArticle, /website_review_cta_click/);
+  assert.match(germanArticle, /quote_cta_click/);
   assert.match(germanArticle, /article-cta-sidebar/);
   assert.match(germanArticle, /article-cta-final/);
   assert.doesNotMatch(germanArticle, /\/de\/<\/a>/);
@@ -364,10 +367,9 @@ test("localized package labels do not leak English package names in Hungarian UI
   const hungarianHome = await readDistFile("hu/index.html");
   const hungarianContact = await readDistFile("hu/contact/index.html");
 
-  assert.match(hungarianHome, /Digitális alapcsomag/);
-  assert.match(hungarianHome, /Növekedési csomag/);
-  assert.match(hungarianHome, /AI\/adat fejlesztés/);
-  assert.match(hungarianHome, /package=digitalAudit/);
+  assert.doesNotMatch(hungarianHome, /Digital Foundation|Growth Setup|AI\/Data Upgrade/);
+  assert.match(hungarianContact, /Növekedési csomag/);
+  assert.match(hungarianContact, /AI\/adat fejlesztés/);
   assert.match(hungarianContact, /<option value="digitalAudit">Weboldal-áttekintés<\/option>/);
   assert.match(hungarianContact, /<option value="digitalFoundation">Digitális alapcsomag<\/option>/);
   assert.doesNotMatch(hungarianContact, />Digital Audit<\/option>/);

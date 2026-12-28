@@ -1,5 +1,5 @@
 ---
-import ThemeToggle from "./ThemeToggle.astro";
+import { getSimpleContent } from "../content/simple";
 import { getLocalizedPath, localeCodes, pageNavKeys } from "../content/locales";
 
 interface Props {
@@ -21,40 +21,15 @@ const nav = content?.nav ?? {
   about: "About",
   contact: "Contact",
 };
-const headerCtaCopy: Record<string, { packages: string; review: string }> = {
-  en: { packages: "Packages", review: "Get a free website review" },
-  de: { packages: "Pakete", review: "Kostenlosen Website-Check anfragen" },
-  hu: { packages: "Csomagok", review: "Ingyenes weboldal-áttekintés" },
-  pl: { packages: "Pakiety", review: "Bezpłatny przegląd strony" },
-  es: { packages: "Paquetes", review: "Revisión web gratuita" },
-  fr: { packages: "Formules", review: "Revue de site gratuite" },
-  it: { packages: "Pacchetti", review: "Revisione gratuita del sito" },
-  cz: { packages: "Balíčky", review: "Bezplatná kontrola webu" },
-  sk: { packages: "Balíky", review: "Bezplatná kontrola webu" },
-  pt: { packages: "Pacotes", review: "Revisão gratuita do site" },
-  da: { packages: "Pakker", review: "Gratis website-gennemgang" },
-  nl: { packages: "Pakketten", review: "Gratis websitecheck" },
-  ja: { packages: "プラン", review: "無料Webサイトレビュー" },
-};
-const headerCta = headerCtaCopy[locale] ?? headerCtaCopy.en;
-const marketScanLabels: Record<string, string> = {
-  en: "Market Scan",
-  de: "Market Scan",
-  fr: "Analyse de marché",
-  it: "Market Scan",
-  es: "Análisis de mercado",
-};
-const marketScanLabel = marketScanLabels[locale] ?? "Market Scan";
+const { nav: words } = getSimpleContent(locale);
 const navItems = [
-  { label: nav.services ?? "Services", href: `/${locale}/services-pricing/#problems` },
-  { label: nav.portfolio ?? "Portfolio", href: `/${locale}/portfolio/` },
-  ...(["en", "de", "fr", "it", "es"].includes(locale) ? [{ label: marketScanLabel, href: `/${locale}/market-scan/` }] : []),
-  { label: headerCta.packages, href: `/${locale}/services-pricing/#pricing` },
-  { label: nav.partners ?? "Partners", href: `/${locale}/partners/` },
+  { label: words.what, href: `/${locale}/services-pricing/` },
+  { label: words.work, href: `/${locale}/portfolio/` },
+  ...(["en", "de", "fr", "it", "es"].includes(locale) ? [{ label: words.check, href: `/${locale}/market-scan/` }] : []),
   { label: nav.blog ?? "Blog", href: `/${locale}/blog/` },
   { label: nav.about, href: `/${locale}/about/` },
 ];
-const quoteHref = `/${locale}/contact/?package=digitalAudit&project=website-review&intent=website_review`;
+const contactHref = `/${locale}/contact/`;
 const switchPage = page === "home" || page in pageNavKeys ? page : "home";
 const languageLinkByLocale = new Map(languageLinks.map((item) => [item.locale, item.href]));
 const headerLabels = {
@@ -77,12 +52,12 @@ const headerCopy = headerLabels[locale as keyof typeof headerLabels] ?? headerLa
 
 <header class="site-header" data-header>
   <a class="brand" href={`/${locale}/`} aria-label={headerCopy.home}>
-    <span class="brand-mark"><img src="/assets/websiteli-logo.png" alt="" width="36" height="36" /></span>
+    <img class="brand-mark" src="/assets/websiteli-mark.png" alt="" width="57" height="42" />
     <span>websiteli.ch</span>
   </a>
 
   <nav class="desktop-nav" aria-label={headerCopy.mainNav}>
-    {navItems.map((item) => <a href={item.href}>{item.label}</a>)}
+    {navItems.map((item) => <a href={item.href} aria-current={Astro.url.pathname.startsWith(item.href) ? "page" : undefined}>{item.label}</a>)}
   </nav>
 
   <div class="header-actions">
@@ -96,8 +71,7 @@ const headerCopy = headerLabels[locale as keyof typeof headerLabels] ?? headerLa
         }
       </div>
     </div>
-    <ThemeToggle locale={locale} />
-    <a class="header-quote" href={quoteHref} data-track-event="website_review_cta_click" data-track-label="Header website review">{headerCta.review}</a>
+    <a class="header-quote" href={contactHref} data-track-event="quote_cta_click" data-track-label="Header contact">{words.cta}</a>
     <button class="menu-toggle" type="button" aria-label={headerCopy.openMenu} aria-expanded="false" data-menu-toggle>
       <span></span>
       <span></span>
@@ -106,11 +80,11 @@ const headerCopy = headerLabels[locale as keyof typeof headerLabels] ?? headerLa
 </header>
 
 <nav class="mobile-nav" aria-label={headerCopy.mobileNav} data-mobile-nav>
-  {navItems.map((item) => <a href={item.href}>{item.label}</a>)}
+  {navItems.map((item) => <a href={item.href} aria-current={Astro.url.pathname.startsWith(item.href) ? "page" : undefined}>{item.label}</a>)}
   <div class="mobile-languages">
     {localeCodes.map((code) => <a href={languageLinkByLocale.get(code) ?? getLocalizedPath(code, switchPage as any)}>{code.toUpperCase()}</a>)}
   </div>
-  <a class="mobile-quote" href={quoteHref} data-track-event="website_review_cta_click" data-track-label="Mobile website review">{headerCta.review}</a>
+  <a class="mobile-quote" href={contactHref} data-track-event="quote_cta_click" data-track-label="Mobile contact">{words.cta}</a>
 </nav>
 
 <script>

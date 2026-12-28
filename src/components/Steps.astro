@@ -1,0 +1,11 @@
+---
+import { getSimpleContent } from "../content/simple";
+const s = getSimpleContent(Astro.props.locale);
+---
+
+<section class="section-shell steps" id="process">
+  <h2>{s.steps.title}</h2>
+  <ol>
+    {s.steps.items.map((step) => <li><h3>{step.title}</h3><p>{step.text}</p></li>)}
+  </ol>
+</section>

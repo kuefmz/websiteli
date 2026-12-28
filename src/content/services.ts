@@ -1,6 +1,6 @@
 import type { PackageKey } from "../config/pricing";
 
-export const serviceCategoryIds = ["websites", "automation", "ai", "custom-software"] as const;
+export const serviceCategoryIds = ["websites", "it", "automation", "ai", "custom-software"] as const;
 export type ServiceCategoryId = (typeof serviceCategoryIds)[number];
 
 export type ServicePage = {
@@ -14,7 +14,7 @@ export type ServicePage = {
   benefits: string[];
   idealClients: string[];
   technologies: string[];
-  packageKey: PackageKey;
+  packageKey: PackageKey | "itPartner";
   investment: string;
   relatedServices: string[];
 };
@@ -34,6 +34,12 @@ export const serviceCategoryDetails: Record<
     summary:
       "Business websites, landing pages, multilingual sites, SEO foundations and maintenance for companies that need a credible owned presence.",
     process: ["Clarify the offer and page structure", "Design and build a responsive website", "Connect forms, analytics and SEO basics", "Launch, monitor and improve"],
+  },
+  it: {
+    eyebrow: "IT help",
+    title: "One place to ask when something with a computer goes wrong.",
+    summary: "IT support for email, domains, accounts, Microsoft 365, Google Workspace and backups, for companies without their own IT person.",
+    process: ["Tell us what isn't working", "We list what you have and who owns it", "We fix and tidy up", "We stay reachable if you want us to"],
   },
   automation: {
     eyebrow: "Automation",
@@ -219,6 +225,21 @@ export const services: ServicePage[] = [
     packageKey: "websiteMaintenance",
     investment: "Best matched to Website Maintenance, priced monthly after scope and platform review.",
     relatedServices: ["business-websites", "website-redesign", "seo-optimization"],
+  },
+  {
+    slug: "it-partner",
+    title: "IT Partner for Small Businesses",
+    shortTitle: "IT partner",
+    category: "it",
+    description: "We look after your computer stuff: email, domains, accounts and backups. When something doesn't work, you ask us.",
+    problem: "Your email, domain, website and accounts each come from a different company. When something breaks, nobody feels responsible and you lose half a day.",
+    solution: "You ask us. We find out what is wrong, fix it or talk to the company that has to, and keep a clear list of what you have and who owns it.",
+    benefits: ["Email and domain that work", "Accounts in order and in your name", "Copies of everything important", "One place to ask"],
+    idealClients: ["Companies without their own IT person", "Practices, shops and studios", "Teams on Microsoft 365 or Google Workspace"],
+    technologies: ["Microsoft 365", "Google Workspace", "Domains and DNS", "Email setup", "Backups", "Password managers"],
+    packageKey: "itPartner",
+    investment: "We look at what you have first, then send you the price in writing.",
+    relatedServices: ["website-maintenance", "microsoft-365-automation", "google-workspace-automation", "internal-ai-assistants"],
   },
   {
     slug: "business-automation",
@@ -751,8 +772,9 @@ export const serviceSlugs = services.map((service) => service.slug);
 
 export const featuredServiceSlugs = [
   "business-websites",
-  "business-automation",
+  "it-partner",
   "ai-chatbots",
+  "business-automation",
   "custom-web-apps",
   "document-automation",
   "dashboard-development",

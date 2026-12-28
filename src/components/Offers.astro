@@ -1,0 +1,68 @@
+---
+import { getSimpleContent, whatsapp } from "../content/simple";
+
+interface Props {
+  locale: string;
+  heading?: boolean;
+}
+
+const { locale, heading = true } = Astro.props;
+const s = getSimpleContent(locale);
+const hrefs = ["business-websites", "it-partner", "internal-ai-assistants"].map((slug) => `/${locale}/services/${slug}/`);
+const kinds = ["web", "it", "ai"];
+---
+
+<section class="offers" id="services">
+  <div class="section-shell">
+    {heading && <h2 class="offers-title">{s.offersTitle}</h2>}
+    {
+      s.offers.map((offer, index) => (
+        <article class:list={["offer", `offer-${kinds[index]}`]} id={`offer-${kinds[index]}`}>
+          <div class="offer-copy">
+            <h3>{offer.title}</h3>
+            <p>{offer.text}</p>
+            <ul class="spark-list">
+              {offer.list.map((item) => <li>{item}</li>)}
+            </ul>
+            <p class="grown-ups">
+              <strong>{s.grownUps}:</strong> {offer.grownUp}{locale === "ja" ? "。" : "."}
+            </p>
+            <a class="plain-link" href={hrefs[index]} data-track-event="service_card_click" data-track-label={kinds[index]}>{offer.link}</a>
+          </div>
+
+          {index === 0 && (
+            <a class="offer-show offer-screens" href={`/${locale}/portfolio/#movere-clinic`}>
+              <img src="/images/portfolio/movere-clinic.webp" alt="Movere Clinic" width="1200" height="760" loading="lazy" decoding="async" />
+              <span>{s.work.items[0]}: Movere Clinic</span>
+            </a>
+          )}
+
+          {index === 1 && (
+            <div class="offer-show offer-calls">
+              <ul>
+                {s.calls.before.map((item) => <li><s>{item}</s></li>)}
+              </ul>
+              <p>{s.calls.now}</p>
+              <a class="big-number" href={whatsapp.url} target="_blank" rel="noopener" data-track-event="whatsapp_click" data-track-label="IT offer">{whatsapp.number}</a>
+            </div>
+          )}
+
+          {index === 2 && (
+            <figure class="offer-show offer-chat">
+              <figcaption>{s.ai.label}</figcaption>
+              <div class="bubble bubble-in">
+                <small>{s.ai.from}</small>
+                <p>{s.ai.question}</p>
+              </div>
+              <div class="bubble bubble-out">
+                <small>{s.ai.draftLabel}</small>
+                <p>{s.ai.draft}</p>
+              </div>
+              <p class="offer-send">{s.ai.send}</p>
+            </figure>
+          )}
+        </article>
+      ))
+    }
+  </div>
+</section>

@@ -1,6 +1,8 @@
 ---
 import { industries } from "../content/industries";
 import { getFeaturedServices } from "../content/services";
+import { getSimpleContent } from "../content/simple";
+import PrivacySettingsButton from "./PrivacySettingsButton.astro";
 
 interface Props {
   content?: any;
@@ -8,6 +10,7 @@ interface Props {
 }
 
 const { content, locale = "en" } = Astro.props;
+const simple = getSimpleContent(locale);
 const currentYear = new Date().getFullYear();
 const whatsappNumber = "+41 77 265 33 06";
 const whatsappUrl = "https://wa.me/41772653306";
@@ -230,6 +233,7 @@ const relatedLinkCopy: Record<string, { services: Record<string, string>; indust
   en: {
     services: {
       "business-websites": "Business websites",
+      "it-partner": "IT partner",
       "business-automation": "Business automation",
       "ai-chatbots": "AI chatbots",
     },
@@ -362,10 +366,10 @@ function getFooterIndustryLabel(industry: { slug: string; title: string }) {
 <footer class="site-footer">
   <div class="footer-main">
     <a class="brand" href={`/${locale}/`} aria-label={footerAccessibility.home}>
-      <span class="brand-mark"><img src="/assets/websiteli-logo.png" alt="" width="36" height="36" /></span>
+      <img class="brand-mark" src="/assets/websiteli-mark.png" alt="" width="57" height="42" />
       <span>Websiteli</span>
     </a>
-    <p>{content?.intro ?? "Swiss-based websites, automation and AI tools for small businesses."}</p>
+    <p>{simple.hero.title.join(" ")}</p>
   </div>
 
   <div class="footer-links" aria-label={footerAccessibility.links}>
@@ -389,8 +393,8 @@ function getFooterIndustryLabel(industry: { slug: string; title: string }) {
     </div>
     <div>
       <h2>{footerUi.pages}</h2>
-      <a href={`/${locale}/services-pricing/`}>{nav.servicesPricing ?? "Services & Pricing"}</a>
-      <a href={`/${locale}/portfolio/`}>{nav.portfolio ?? "Portfolio"}</a>
+      <a href={`/${locale}/services-pricing/`}>{simple.nav.what}</a>
+      <a href={`/${locale}/portfolio/`}>{simple.nav.work}</a>
       <a href={`/${locale}/partners/`}>{nav.partners ?? "Partners"}</a>
       <a href={`/${locale}/blog/`}>{nav.blog ?? "Blog"}</a>
       <a href={`/${locale}/about/`}>{nav.about}</a>
@@ -401,6 +405,7 @@ function getFooterIndustryLabel(industry: { slug: string; title: string }) {
       <h2>{footerUi.legal}</h2>
       <a href="/privacy/">{legalLinks.privacy}</a>
       <a href="/impressum/">{legalLinks.impressum}</a>
+      <PrivacySettingsButton lang={locale} />
     </div>
     <div>
       <h2>{footerUi.social}</h2>

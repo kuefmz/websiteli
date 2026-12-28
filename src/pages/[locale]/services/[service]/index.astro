@@ -64,14 +64,15 @@ const contentPipelineBacklinkCopy: Partial<Record<string, { eyebrow: string; tit
   },
 };
 const contentPipelineBacklink = contentPipelineBacklinkCopy[service.slug];
+const plainName = service.shortTitle.replace(/^[A-Z](?=[a-z])/, (letter) => letter.toLowerCase());
 const defaultFaqs = [
   {
     question: "What problem does this service solve?",
     answer: service.problem,
   },
   {
-    question: `Is ${service.shortTitle.toLowerCase()} suitable for a small business?`,
-    answer: `Yes. Websiteli scopes ${service.title.toLowerCase()} around the workflow, budget and team capacity of the business, then starts with the smallest useful version before expanding.`,
+    question: `Is ${plainName} suitable for a small business?`,
+    answer: `Yes. Websiteli scopes ${plainName} around the workflow, budget and team capacity of the business, then starts with the smallest useful version before expanding.`,
   },
   {
     question: "How is the engagement scoped?",
@@ -171,7 +172,7 @@ const schema = [
       <p>{detail?.intro ?? service.description}</p>
       <div class="button-row">
         <a class="button primary" href={contactHref} data-track-event="service_cta_click" data-track-label={service.slug}>{primaryCtaLabel}</a>
-        <a class="button secondary" href={pricingHref}>Explore our expertise</a>
+        <a class="button secondary" href={pricingHref}>What else we do</a>
       </div>
     </section>
 
@@ -375,7 +376,7 @@ const schema = [
     <section class="section-shell section-block compact-top faq-section">
       <div class="section-heading">
         <p class="eyebrow">FAQ</p>
-        <h2>Questions about {service.shortTitle.toLowerCase()}.</h2>
+        <h2>Questions about {plainName}.</h2>
       </div>
       <div class="faq-list">
         {serviceFaqs.map((item) => <FAQ {...item} />)}

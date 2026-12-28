@@ -1,0 +1,18 @@
+---
+import type { Locale } from "../content/locales";
+import { industries } from "../content/industries";
+
+const { locale } = Astro.props as { locale: Locale };
+const headings: Record<Locale, string> = {
+  en: "Your kind of business", de: "Ihre Branche", hu: "A te szakmád", pl: "Twoja branża", es: "Tu tipo de negocio",
+  fr: "Votre métier", it: "Il tuo settore", cz: "Váš obor", sk: "Váš odbor", pt: "O seu tipo de negócio",
+  da: "Din branche", nl: "Jouw branche", ja: "業種から探す",
+};
+const shortTitle = (title: string) => title.replace(/ Websites.*$/, "");
+---
+<section class="section-shell industry-links" id="industries">
+  <h2>{headings[locale]}</h2>
+  <ul>
+    {industries.map((industry) => <li><a href={`/${locale}/industries/${industry.slug}/`}>{shortTitle(industry.title)}</a></li>)}
+  </ul>
+</section>

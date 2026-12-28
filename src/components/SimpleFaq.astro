@@ -1,0 +1,12 @@
+---
+import FAQ from "./FAQ.astro";
+import { getSimpleContent } from "../content/simple";
+const s = getSimpleContent(Astro.props.locale);
+---
+
+<section class="section-shell simple-faq" id="faq">
+  <h2>{s.faq.title}</h2>
+  <div class="faq-list">
+    {s.faq.items.map((item) => <FAQ {...item} />)}
+  </div>
+</section>

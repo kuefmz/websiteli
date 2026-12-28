@@ -171,18 +171,14 @@ const copy = pageCopy[currentLocale as keyof typeof pageCopy] ?? pageCopy.en;
   .referral-image-link {
     display: block;
     overflow: hidden;
-    border: 1px solid rgba(223, 28, 45, 0.16);
-    border-radius: clamp(18px, 2vw, 28px);
+    border-radius: 6px;
     background: #fff;
-    box-shadow: 0 24px 70px rgba(20, 28, 45, 0.11);
-    transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease;
+        transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease;
   }
 
   .referral-image-link:hover,
   .referral-image-link:focus-visible {
-    transform: translateY(-3px);
     border-color: rgba(223, 28, 45, 0.38);
-    box-shadow: 0 30px 85px rgba(20, 28, 45, 0.16);
   }
 
   .referral-image-link:focus-visible {
@@ -198,8 +194,8 @@ const copy = pageCopy[currentLocale as keyof typeof pageCopy] ?? pageCopy.en;
 
   .agency-partner-band {
     margin-top: 0;
-    background: #171821;
-    color: white;
+    background: var(--note-pink);
+    color: var(--ink);
   }
 
   .agency-partner-inner {
@@ -215,13 +211,13 @@ const copy = pageCopy[currentLocale as keyof typeof pageCopy] ?? pageCopy.en;
     max-width: 720px;
     margin: 0.4rem 0 0.7rem;
     font-size: clamp(2rem, 4vw, 3.5rem);
-    color: white;
+    color: var(--ink);
   }
 
   .agency-partner-inner p:not(.eyebrow) {
     max-width: 720px;
     margin: 0;
-    color: rgba(255, 255, 255, 0.72);
+    color: var(--ink);
   }
 
   .compact-partner-spotlight {

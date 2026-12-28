@@ -1,0 +1,16 @@
+---
+import { getSimpleContent, whatsapp } from "../content/simple";
+const { locale } = Astro.props;
+const s = getSimpleContent(locale);
+---
+
+<section class="end-call">
+  <div class="section-shell">
+    <h2>{s.end.title}</h2>
+    <p>{s.end.text}</p>
+    <div class="end-actions">
+      <a class="button primary" href={`/${locale}/contact/`} data-track-event="quote_cta_click" data-track-label="Closing contact">{s.end.cta}</a>
+      <a class="plain-link" href={whatsapp.url} target="_blank" rel="noopener" data-track-event="whatsapp_click" data-track-label="Closing WhatsApp">{s.end.or} {whatsapp.number}</a>
+    </div>
+  </div>
+</section>

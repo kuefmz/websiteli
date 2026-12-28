@@ -1,6 +1,8 @@
 ---
 import { getLanguageCode } from "../content/locales";
+import "../styles/fonts.css";
 import AnalyticsRuntime from "../components/AnalyticsRuntime.astro";
+import PrivacySettingsButton from "../components/PrivacySettingsButton.astro";
 import AttributionRuntime from "../components/AttributionRuntime.astro";
 
 interface Props {
@@ -29,7 +31,7 @@ const canonicalUrl = new URL(canonicalPath, siteUrl).toString();
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="description" content={description} />
     <meta name="robots" content="index, follow" />
-    <meta name="theme-color" content="#0d1015" />
+    <meta name="theme-color" content="#ffd23f" />
     <link rel="canonical" href={canonicalUrl} />
     {alternates.map(item => <link rel="alternate" hreflang={getLanguageCode(item.locale)} href={new URL(item.href, siteUrl).toString()} />)}
     {alternates.length > 0 && <link rel="alternate" hreflang="x-default" href={new URL(alternates.find(item => item.locale === "en")?.href ?? alternates[0].href, siteUrl).toString()} />}
@@ -51,5 +53,6 @@ const canonicalUrl = new URL(canonicalPath, siteUrl).toString();
   <body>
     <AnalyticsRuntime lang={lang} />
     <slot />
+    <div style="padding:0 16px 16px;text-align:center"><PrivacySettingsButton lang={lang} /></div>
   </body>
 </html>
