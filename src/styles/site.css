@@ -198,6 +198,9 @@ p { text-wrap: pretty; }
 
 .offer-copy .plain-link + .plain-link { margin-left: 20px; }
 @media (max-width: 600px) { .offer-copy .plain-link + .plain-link { margin-left: 0; } }
+.service-benefits { margin-top: 20px; }
+.service-benefits li { font-size: var(--l); }
+.form-status a { display: inline-block; padding-block: 8px; color: var(--ink); font-weight: 700; text-decoration: underline; text-decoration-color: var(--spark); text-decoration-thickness: 3px; text-underline-offset: 5px; }
 .industry-links { padding-bottom: 96px; }
 .industry-links h2 { font-size: var(--l); }
 .industry-links ul { display: flex; flex-wrap: wrap; gap: 4px 24px; margin: 16px 0 0; padding: 0; list-style: none; }

@@ -2,7 +2,7 @@
 import CTASection from "../../../../components/CTASection.astro";
 import FAQ from "../../../../components/FAQ.astro";
 import Layout from "../../../../layouts/Layout.astro";
-import { getLocaleContent, localeCodes, type LocaleCode } from "../../../../content/locales";
+import { getLanguageCode, getLocaleContent, localeCodes, type LocaleCode } from "../../../../content/locales";
 import { getIndustryBySlug, getRelatedIndustries, industrySlugs, type IndustryPage } from "../../../../content/industries";
 import { getServiceBySlug, serviceCategoryDetails, type ServicePage } from "../../../../content/services";
 
@@ -13,23 +13,25 @@ export function getStaticPaths() {
 const locale = Astro.params.locale as LocaleCode;
 const industry = getIndustryBySlug(Astro.params.industry) as IndustryPage;
 const content = getLocaleContent(locale);
-const canonicalPath = `/${locale}/industries/${industry.slug}/`;
-const alternates = localeCodes.map((code) => ({ locale: code, href: `/${code}/industries/${industry.slug}/` }));
+// Written in English only: other languages point search engines to the English page.
+const canonicalPath = `/en/industries/${industry.slug}/`;
+const alternates = [{ locale: "en", href: canonicalPath }];
+const languageLinks = localeCodes.map((code) => ({ locale: code, href: `/${code}/industries/${industry.slug}/` }));
 const relatedServices = industry.relatedServices.map((slug) => getServiceBySlug(slug)).filter((service): service is ServicePage => Boolean(service));
 const relatedIndustries = getRelatedIndustries(industry.slug);
 const contactHref = `/${locale}/contact/?package=digitalAudit&sourcePage=/${locale}/industries/${industry.slug}/&intent=industry_consultation`;
 const industryFaqs = [
   {
     question: "What should this industry project include?",
-    answer: `It should include a clear website structure, conversion paths, analytics, relevant SEO pages and the most useful automation opportunities for the business.`,
+    answer: `A clear website, an easy way to contact you, and pages Google can read. If a boring job keeps coming back, we can automate that too.`,
   },
   {
     question: "Can automation start small?",
-    answer: "Yes. Websiteli usually starts with one repeated task, proves that it works, then expands only where the time savings or quality improvement are clear.",
+    answer: "Yes. We start with one repeated job, check that it works, and only then do more.",
   },
   {
-    question: "Do you create fictional demos or real client case studies?",
-    answer: "Demo concepts are fictional or generic unless a real public project is clearly identified. Websiteli does not invent testimonials, reviews or client results.",
+    question: "Are the examples real?",
+    answer: "Real projects are marked as real, with a link. Ideas and demos are marked as ideas. We don’t invent reviews or results.",
   },
 ];
 const schema = [
@@ -97,10 +99,11 @@ const schema = [
   locale={locale}
   page="industry"
   alternates={alternates}
+  languageLinks={languageLinks}
   content={content}
   schema={schema}
 >
-  <main class="subpage detail-page industry-detail">
+  <main class="subpage detail-page industry-detail" lang="en">
     <section class="section-shell page-hero">
       <nav class="breadcrumbs" aria-label="Breadcrumb">
         <a href={`/${locale}/`}>Home</a>
@@ -113,15 +116,14 @@ const schema = [
       <h1>{industry.title}</h1>
       <p>{industry.description}</p>
       <div class="button-row">
-        <a class="button primary" href={contactHref} data-track-event="industry_cta_click" data-track-label={industry.slug}>Request an industry plan</a>
-        <a class="button secondary" href={`/${locale}/portfolio/`}>See demo gallery</a>
+        <a class="button primary" href={contactHref} data-track-event="industry_cta_click" data-track-label={industry.slug}>Tell us what you need</a>
+        <a class="button secondary" href={`/${locale}/portfolio/`}>See what we’ve made</a>
       </div>
     </section>
 
     <section class="section-shell section-block compact-top">
       <div class="section-heading">
-        <p class="eyebrow">Challenges</p>
-        <h2>Common digital bottlenecks.</h2>
+        <h2>What usually gets in the way</h2>
       </div>
       <div class="value-grid">
         {industry.challenges.map((challenge) => (
@@ -134,15 +136,13 @@ const schema = [
 
     <section class="section-shell detail-grid compact-top">
       <article class="detail-panel">
-        <p class="eyebrow">Website recommendations</p>
-        <h2>What the site should make obvious</h2>
+        <h2>What your website needs</h2>
         <ul class="feature-list">
           {industry.websiteRecommendations.map((item) => <li>{item}</li>)}
         </ul>
       </article>
       <article class="detail-panel">
-        <p class="eyebrow">Automation opportunities</p>
-        <h2>Where manual work can shrink</h2>
+        <h2>What can run by itself</h2>
         <ul class="feature-list">
           {industry.automationOpportunities.map((item) => <li>{item}</li>)}
         </ul>
@@ -151,14 +151,12 @@ const schema = [
 
     <section class="section-shell detail-grid compact-top">
       <article class="detail-panel">
-        <p class="eyebrow">AI opportunities</p>
-        <h2>Where AI can help safely</h2>
+        <h2>Where AI can help</h2>
         <ul class="feature-list">
           {industry.aiOpportunities.map((item) => <li>{item}</li>)}
         </ul>
       </article>
       <article class="detail-panel">
-        <p class="eyebrow">SEO strategy</p>
         <h2>How customers find you</h2>
         <ul class="feature-list">
           {industry.seoStrategy.map((item) => <li>{item}</li>)}
@@ -168,14 +166,12 @@ const schema = [
 
     <section class="section-shell detail-grid compact-top">
       <article class="detail-panel">
-        <p class="eyebrow">Example demo</p>
-        <h2>Useful fictional concept</h2>
+        <h2>An idea to start with</h2>
         <p>{industry.demoIdea}</p>
-        <a href={`/${locale}/portfolio/`}>Open demo gallery</a>
+        <a href={`/${locale}/portfolio/`}>See what we’ve made</a>
       </article>
       <article class="detail-panel">
-        <p class="eyebrow">Related services</p>
-        <h2>Common starting points</h2>
+        <h2>Good places to start</h2>
         <div class="link-grid">
           {relatedServices.map((service) => (
             <a href={`/${locale}/services/${service.slug}/`} data-track-event="industry_related_service_click" data-track-label={`${industry.slug}:${service.slug}`}>
@@ -189,8 +185,7 @@ const schema = [
 
     <section class="section-shell section-block compact-top faq-section">
       <div class="section-heading">
-        <p class="eyebrow">FAQ</p>
-        <h2>Questions before an industry-specific build.</h2>
+        <h2>Good questions</h2>
       </div>
       <div class="faq-list">
         {industryFaqs.map((item) => <FAQ {...item} />)}
@@ -199,8 +194,7 @@ const schema = [
 
     <section class="section-shell section-block compact-top">
       <div class="section-heading">
-        <p class="eyebrow">More industries</p>
-        <h2>Other sectors Websiteli can support.</h2>
+        <h2>Other kinds of business</h2>
       </div>
       <div class="link-grid expanded">
         {relatedIndustries.map((item) => (
@@ -213,11 +207,11 @@ const schema = [
     </section>
 
     <section class="section-shell inline-cta">
-      <a class="button primary" href={contactHref} data-track-event="industry_cta_click" data-track-label={`${industry.slug}:bottom`}>Request a similar setup</a>
+      <a class="button primary" href={contactHref} data-track-event="industry_cta_click" data-track-label={`${industry.slug}:bottom`}>Tell us what you need</a>
       <a class="button secondary" href={`/${locale}/services-pricing/`}>{content.nav.servicesPricing ?? "Services & Pricing"}</a>
     </section>
 
-    <CTASection content={content} />
+    <div lang={getLanguageCode(locale)}><CTASection content={content} /></div>
   </main>
 
   <script define:vars={{ industrySlug: industry.slug }}>

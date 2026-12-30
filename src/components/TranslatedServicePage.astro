@@ -1,0 +1,47 @@
+---
+import type { TranslatedService } from "../content/serviceTranslations";
+import { getSimpleContent } from "../content/simple";
+import CTASection from "./CTASection.astro";
+import Steps from "./Steps.astro";
+import SimpleFaq from "./SimpleFaq.astro";
+
+interface Props {
+  locale: string;
+  slug: string;
+  content: any;
+  contactHref: string;
+  service: TranslatedService & { ui: { problem: string; solution: string; benefits: string } };
+}
+
+const { locale, slug, content, contactHref, service } = Astro.props;
+const s = getSimpleContent(locale);
+---
+
+<main class="subpage detail-page service-detail">
+  <section class="section-shell page-hero">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href={`/${locale}/`}>{content.nav.home}</a>
+      <span>/</span>
+      <a href={`/${locale}/services-pricing/`}>{s.nav.what}</a>
+    </nav>
+    <h1>{service.title}</h1>
+    <p>{service.description}</p>
+    <div class="button-row">
+      <a class="button primary" href={contactHref} data-track-event="service_cta_click" data-track-label={slug}>{s.hero.cta}</a>
+    </div>
+  </section>
+
+  <section class="section-shell detail-grid compact-top">
+    <article class="detail-panel"><h2>{service.ui.problem}</h2><p>{service.problem}</p></article>
+    <article class="detail-panel"><h2>{service.ui.solution}</h2><p>{service.solution}</p></article>
+  </section>
+
+  <section class="section-shell section-block compact-top">
+    <h2>{service.ui.benefits}</h2>
+    <ul class="spark-list service-benefits">{service.benefits.map((item) => <li>{item}</li>)}</ul>
+  </section>
+
+  <Steps locale={locale} />
+  <SimpleFaq locale={locale} />
+  <CTASection content={content} />
+</main>

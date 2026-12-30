@@ -1,6 +1,6 @@
 import type { LocaleCode } from "./locales";
 
-const eventPartnerImage = "/assets/partners/event-organizer-partnership-hero.png";
+const eventPartnerImage = "/assets/partners/event-organizer-partnership-hero.webp";
 
 export const partnerPages = {
   en: {

@@ -24,6 +24,8 @@ interface Props {
   imageWidth?: number;
   imageHeight?: number;
   alternates?: { locale: string; href: string }[];
+  /** Language menu links, when they differ from the hreflang alternates. */
+  languageLinks?: { locale: string; href: string }[];
   content?: any;
   schema?: Record<string, any>[];
   includeDefaultFaq?: boolean;
@@ -42,6 +44,7 @@ const {
   imageWidth,
   imageHeight,
   alternates = [],
+  languageLinks = alternates,
   content,
   schema = [],
   includeDefaultFaq = false,
@@ -139,12 +142,11 @@ const structuredData = [
     <meta name="description" content={description} />
     <meta name="robots" content="index, follow" />
     <meta name="theme-color" content="#ffd23f" />
-    <meta name="msapplication-TileColor" content="#e32635" />
+    <meta name="msapplication-TileColor" content="#ffd23f" />
     <meta name="msapplication-config" content="/browserconfig.xml?v=3" />
     <link rel="canonical" href={canonicalUrl} />
-    <link rel="icon" type="image/png" href="/assets/websiteli-logo.png?v=3" />
-    <link rel="shortcut icon" type="image/png" href="/assets/websiteli-logo.png?v=3" />
-    <link rel="apple-touch-icon" href="/assets/websiteli-logo.png?v=3" />
+    <link rel="icon" type="image/png" sizes="96x96" href="/assets/websiteli-icon-96.png" />
+    <link rel="apple-touch-icon" href="/assets/websiteli-icon-180.png" />
     <link rel="manifest" href="/site.webmanifest?v=3" />
     {alternates.map((item) => <link rel="alternate" hreflang={getLanguageCode(item.locale)} href={toCanonicalUrl(item.href)} />)}
     {alternates.length > 0 && <link rel="alternate" hreflang="x-default" href={toCanonicalUrl(xDefaultHref)} />}
@@ -171,7 +173,7 @@ const structuredData = [
   </head>
   <body>
     <AnalyticsRuntime lang={lang} />
-    <Header content={content} locale={locale} page={page} languageLinks={alternates} />
+    <Header content={content} locale={locale} page={page} languageLinks={languageLinks} />
     <slot />
     <Footer content={content} locale={locale} />
     <ExitIntentFeedback locale={locale} />

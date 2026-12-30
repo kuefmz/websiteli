@@ -1,6 +1,6 @@
 # Websiteli
 
-Websiteli is a Swiss IT partner for small businesses. It does three things: builds websites and gets businesses seen (marketing, setting up and managing business accounts such as Google Business Profile, Instagram, Facebook and LinkedIn), looks after IT (email, domains, accounts, Microsoft 365, Google Workspace, backups), and sets up AI for repetitive work.
+Websiteli is a Swiss IT partner for small businesses. It does three things: builds websites and gets businesses seen (marketing: business account setup, anything further by agreement), looks after IT (email, domains, accounts, Microsoft 365, Google Workspace, backups), and sets up AI for repetitive work.
 
 Website: https://websiteli.ch
 Contact: info@websiteli.ch
@@ -9,7 +9,7 @@ Contact: info@websiteli.ch
 
 - IT partner and IT support
 - AI assistants, chatbots and automation
-- Marketing, business account setup and management
+- Marketing: business account setup, anything further by agreement
 - Professional business websites
 - Landing pages
 - SEO-friendly websites

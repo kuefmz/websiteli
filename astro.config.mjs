@@ -14,7 +14,11 @@ export default defineConfig({
         const isLegacyPackages = /^\/(?:[a-z]{2}\/)?packages\/?$/.test(pathname);
         const isRedirectNamespace = /^\/(?:[a-z]{2}\/)?(?:demos|example-projects)(?:\/|$)/.test(pathname);
 
-        return !isRootRedirect && !isTopLevelRedirect && !isTopLevelWebsiteRedirect && !isLegacyLocalizedServices && !isLegacyPackages && !isRedirectNamespace;
+        // English-only pages: other languages canonicalise to /en/, so only /en/ is listed.
+        const translatedServices = /\/services\/(?:business-websites|business-accounts-marketing|it-partner|internal-ai-assistants)\/?$/.test(pathname);
+        const isEnglishCopy = !pathname.startsWith("/en/") && /^\/[a-z]{2}\/(?:services|industries|websites)\/[^/]+\/?$/.test(pathname) && !translatedServices;
+
+        return !isEnglishCopy && !isRootRedirect && !isTopLevelRedirect && !isTopLevelWebsiteRedirect && !isLegacyLocalizedServices && !isLegacyPackages && !isRedirectNamespace;
       },
     }),
   ],

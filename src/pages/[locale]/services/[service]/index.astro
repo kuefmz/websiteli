@@ -1,9 +1,11 @@
 ---
 import GermanBusinessWebsite from "../../../../components/GermanBusinessWebsite.astro";
 import CTASection from "../../../../components/CTASection.astro";
+import TranslatedServicePage from "../../../../components/TranslatedServicePage.astro";
 import FAQ from "../../../../components/FAQ.astro";
 import Layout from "../../../../layouts/Layout.astro";
-import { getLocaleContent, localeCodes, type LocaleCode } from "../../../../content/locales";
+import { getLanguageCode, getLocaleContent, localeCodes, type LocaleCode } from "../../../../content/locales";
+import { getServiceLocales, getTranslatedService } from "../../../../content/serviceTranslations";
 import { getServiceDetail } from "../../../../content/serviceDetails";
 import {
   getRelatedServices,
@@ -25,8 +27,16 @@ const category = serviceCategoryDetails[service.category];
 const contactHref = `/${locale}/contact/?package=${service.packageKey}&sourcePage=/${locale}/services/${service.slug}/&intent=service_consultation`;
 const pricingHref = `/${locale}/services-pricing/`;
 const servicesHref = `/${locale}/services-pricing/#problems`;
-const canonicalPath = `/${locale}/services/${service.slug}/`;
-const alternates = localeCodes.map((code) => ({ locale: code, href: `/${code}/services/${service.slug}/` }));
+const translated = getTranslatedService(locale, service.slug);
+const serviceLocales = getServiceLocales(service.slug);
+// Pages that exist only in English keep their address in every language, but tell
+// search engines that the English page is the original.
+const isOriginal = serviceLocales.includes(locale);
+const canonicalPath = `/${isOriginal ? locale : "en"}/services/${service.slug}/`;
+const alternates = serviceLocales.map((code) => ({ locale: code, href: `/${code}/services/${service.slug}/` }));
+const languageLinks = localeCodes.map((code) => ({ locale: code, href: `/${code}/services/${service.slug}/` }));
+const pageTitle = translated?.title ?? service.title;
+const pageDescription = translated?.description ?? service.description;
 const relatedServices = getRelatedServices(service);
 const primaryCtaLabel = detail ? "Discuss your workflow" : "Request this service";
 const bottomCtaLabel = detail ? "Discuss your content workflow" : `Request ${service.shortTitle}`;
@@ -72,11 +82,11 @@ const defaultFaqs = [
   },
   {
     question: `Is ${plainName} suitable for a small business?`,
-    answer: `Yes. Websiteli scopes ${plainName} around the workflow, budget and team capacity of the business, then starts with the smallest useful version before expanding.`,
+    answer: `Yes. We start with the smallest version that helps, and only add more if you want it.`,
   },
   {
-    question: "How is the engagement scoped?",
-    answer: "We discuss your objectives, existing systems and delivery requirements before agreeing a tailored scope and proposal.",
+    question: "How does it start?",
+    answer: "You tell us what you need. We send you a plan and a price in writing, and start when you say yes.",
   },
 ];
 const serviceFaqs = detail?.faqs ?? defaultFaqs;
@@ -84,8 +94,8 @@ const schema = [
   {
     "@context": "https://schema.org",
     "@type": "Service",
-    name: service.title,
-    serviceType: service.title,
+    name: pageTitle,
+    serviceType: pageTitle,
     category: category.eyebrow,
     provider: {
       "@type": "Organization",
@@ -93,7 +103,7 @@ const schema = [
       url: "https://websiteli.ch",
     },
     areaServed: ["Switzerland", "Europe", "International"],
-    description: service.description,
+    description: pageDescription,
   },
   {
     "@context": "https://schema.org",
@@ -114,12 +124,12 @@ const schema = [
       {
         "@type": "ListItem",
         position: 3,
-        name: service.title,
+        name: pageTitle,
         item: `https://websiteli.ch${canonicalPath}`,
       },
     ],
   },
-  {
+  ...(translated ? [] : [{
     "@context": "https://schema.org",
     "@type": "FAQPage",
     mainEntity: serviceFaqs.map((item) => ({
@@ -130,16 +140,16 @@ const schema = [
         text: item.answer,
       },
     })),
-  },
+  }]),
   ...(service.category === "ai" || service.category === "custom-software"
     ? [
         {
           "@context": "https://schema.org",
           "@type": "SoftwareApplication",
-          name: service.title,
+          name: pageTitle,
           applicationCategory: "BusinessApplication",
           operatingSystem: "Web",
-          description: service.description,
+          description: pageDescription,
         },
       ]
     : []),
@@ -148,17 +158,19 @@ const schema = [
 
 {locale === "de" && service.slug === "business-websites" ? <GermanBusinessWebsite /> : (
 <Layout
-  title={detail?.seoTitle ?? `${service.title} - Websiteli`}
-  description={service.description}
+  title={translated ? `${translated.title} | Websiteli` : detail?.seoTitle ?? `${service.title} - Websiteli`}
+  description={pageDescription}
   canonicalPath={canonicalPath}
   lang={locale}
   locale={locale}
   page="services-pricing"
   alternates={alternates}
+  languageLinks={languageLinks}
   content={content}
   schema={schema}
 >
-  <main class="subpage detail-page service-detail">
+  {translated ? <TranslatedServicePage locale={locale} slug={service.slug} content={content} contactHref={contactHref} service={translated} /> : (
+  <main class="subpage detail-page service-detail" lang="en">
     <section class="section-shell page-hero">
       <nav class="breadcrumbs" aria-label="Breadcrumb">
         <a href={`/${locale}/`}>Home</a>
@@ -178,13 +190,11 @@ const schema = [
 
     <section class="section-shell detail-grid compact-top" aria-label={`${service.title} details`}>
       <article class="detail-panel">
-        <p class="eyebrow">Problem</p>
-        <h2>Where this helps</h2>
+        <h2>Sound familiar?</h2>
         <p>{service.problem}</p>
       </article>
       <article class="detail-panel">
-        <p class="eyebrow">Solution</p>
-        <h2>What Websiteli builds</h2>
+        <h2>What we do</h2>
         <p>{service.solution}</p>
       </article>
     </section>
@@ -293,8 +303,7 @@ const schema = [
 
     <section class="section-shell section-block compact-top">
       <div class="section-heading">
-        <p class="eyebrow">Benefits</p>
-        <h2>Business outcomes before technology choices.</h2>
+        <h2>What you get</h2>
       </div>
       <div class="value-grid">
         {service.benefits.map((benefit) => (
@@ -322,30 +331,27 @@ const schema = [
 
     <section class="section-shell detail-grid compact-top">
       <article class="detail-panel">
-        <p class="eyebrow">Ideal client</p>
-        <h2>Best fit</h2>
+        <h2>Who it’s for</h2>
         <ul class="feature-list">
           {service.idealClients.map((client) => <li>{client}</li>)}
         </ul>
       </article>
-      <article class="detail-panel">
-        <p class="eyebrow">Technology</p>
-        <h2>Typical stack</h2>
+      {service.technologies.length > 0 && (<article class="detail-panel">
+        <h2>What we work with</h2>
         <ul class="pill-list">
           {service.technologies.map((technology) => <li>{technology}</li>)}
         </ul>
-      </article>
+      </article>)}
     </section>
 
     <section class="section-shell section-block compact-top">
       <div class="section-heading">
-        <p class="eyebrow">Process</p>
-        <h2>A focused path from idea to working system.</h2>
+        <h2>How it goes</h2>
       </div>
       <div class="process-grid">
         {category.process.map((step, index) => (
           <article class="process-step">
-            <span>{String(index + 1).padStart(2, "0")}</span>
+            <span>{index + 1}</span>
             <h3>{step}</h3>
           </article>
         ))}
@@ -354,14 +360,12 @@ const schema = [
 
     <section class="section-shell detail-grid compact-top">
       <article class="detail-panel">
-        <p class="eyebrow">Your requirements</p>
-        <h2>A considered scope.</h2>
-        <p>Every engagement begins with understanding your objectives, systems and priorities. We agree the scope, delivery plan and responsibilities before implementation.</p>
-        <a href={contactHref}>Request a consultation ↗</a>
+        <h2>What it costs</h2>
+        <p>That depends on what you need. We look first and send you the price in writing. Nothing starts before you say yes.</p>
+        <a class="plain-link" href={contactHref}>Ask for a price</a>
       </article>
       <article class="detail-panel">
-        <p class="eyebrow">Internal links</p>
-        <h2>Related services</h2>
+        <h2>Goes well with</h2>
         <div class="link-grid">
           {relatedServices.map((item) => (
             <a href={`/${locale}/services/${item.slug}/`} data-track-event="related_service_click" data-track-label={`${service.slug}:${item.slug}`}>
@@ -375,7 +379,6 @@ const schema = [
 
     <section class="section-shell section-block compact-top faq-section">
       <div class="section-heading">
-        <p class="eyebrow">FAQ</p>
         <h2>Questions about {plainName}.</h2>
       </div>
       <div class="faq-list">
@@ -388,8 +391,9 @@ const schema = [
       <a class="button secondary" href={servicesHref}>Back to services overview</a>
     </section>
 
-    <CTASection content={content} />
+    <div lang={getLanguageCode(locale)}><CTASection content={content} /></div>
   </main>
+  )}
 
   <script define:vars={{ serviceSlug: service.slug, serviceCategory: service.category }}>
     window.trackWebsiteliEvent?.("service_viewed", {

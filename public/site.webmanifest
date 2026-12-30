@@ -1,24 +1,22 @@
 {
   "name": "Websiteli",
   "short_name": "Websiteli",
-  "description": "Swiss websites, SEO, automation, AI and maintenance for small businesses.",
+  "description": "You run your business. We do the computer stuff.",
   "start_url": "/en/",
   "scope": "/",
   "display": "standalone",
-  "background_color": "#f7f5f0",
-  "theme_color": "#e32635",
+  "background_color": "#ffffff",
+  "theme_color": "#ffd23f",
   "icons": [
     {
-      "src": "/assets/websiteli-logo.png?v=3",
-      "sizes": "1536x1024",
-      "type": "image/png",
-      "purpose": "any maskable"
+      "src": "/assets/websiteli-icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
     },
     {
-      "src": "/assets/websiteli-logo.png?v=3",
-      "sizes": "1536x1024",
-      "type": "image/png",
-      "purpose": "any maskable"
+      "src": "/assets/websiteli-icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
     }
   ]
 }

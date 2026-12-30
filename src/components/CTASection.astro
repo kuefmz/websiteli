@@ -95,6 +95,23 @@ const privacyConsentCopy: Record<string, { label: string; link: string; validati
   },
 };
 const privacyUi = privacyConsentCopy[content?.locale ?? "en"] ?? privacyConsentCopy.en;
+// The form service cannot confirm that it saved an enquiry, so we also offer WhatsApp.
+const whatsappCopy: Record<string, string> = {
+  en: "Want to be sure? Send it on WhatsApp too.",
+  de: "Sicher ist sicher: auch per WhatsApp schicken.",
+  hu: "Biztosra mennél? Küldd el WhatsAppon is.",
+  pl: "Dla pewności wyślij też przez WhatsApp.",
+  es: "Para mayor seguridad, envíalo también por WhatsApp.",
+  fr: "Pour être sûr, envoyez-le aussi par WhatsApp.",
+  it: "Per sicurezza, invialo anche su WhatsApp.",
+  cz: "Pro jistotu to pošlete i přes WhatsApp.",
+  sk: "Pre istotu to pošlite aj cez WhatsApp.",
+  pt: "Para ter a certeza, envie também por WhatsApp.",
+  da: "For en sikkerheds skyld: send den også på WhatsApp.",
+  nl: "Voor de zekerheid: stuur het ook via WhatsApp.",
+  ja: "念のため、WhatsAppでも送れます。",
+};
+const whatsappUi = { url: whatsapp.url, label: whatsappCopy[content?.locale ?? "en"] ?? whatsappCopy.en };
 const privacyPolicyVersion = "2026-06-24";
 const formUi = content?.ui?.form ?? {
   website: "Website",
@@ -199,7 +216,7 @@ const formUi = content?.ui?.form ?? {
   </div>
 </section>
 
-<script define:vars={{ formUi, privacyUi }}>
+<script define:vars={{ formUi, privacyUi, whatsappUi }}>
   const form = document.querySelector("[data-lead-form]");
   const status = document.querySelector("[data-form-status]");
   let formStarted = false;
@@ -355,7 +372,14 @@ const formUi = content?.ui?.form ?? {
       });
       // no-cors is an opaque dispatch, not a server acknowledgement. Do not count it as a lead.
       window.trackWebsiteliEvent?.("enquiry_dispatched", { form_type: formType });
-      if (status) status.textContent = formUi.thankYou;
+      if (status) {
+        const link = document.createElement("a");
+        link.href = `${whatsappUi.url}?text=${encodeURIComponent(`${message}\n\n${name}, ${email}`)}`;
+        link.target = "_blank";
+        link.rel = "noopener";
+        link.textContent = whatsappUi.label;
+        status.replaceChildren(formUi.thankYou, document.createElement("br"), link);
+      }
     } catch (error) {
       if (status) status.textContent = formUi.error;
       console.error(error);

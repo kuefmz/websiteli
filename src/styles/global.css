@@ -905,20 +905,14 @@ h3 {
 }
 
 .partners-final-cta h2 {
-  color: white;
+  color: var(--ink);
 }
 
 .partners-final-cta p:not(.eyebrow) {
   max-width: 700px;
-  color: rgba(255, 255, 255, 0.74);
+  color: var(--ink);
   font-size: 1.08rem;
   line-height: 1.65;
-}
-
-.partners-final-cta .button.secondary {
-  border-color: rgba(255, 255, 255, 0.2);
-  background: rgba(255, 255, 255, 0.08);
-  color: white;
 }
 
 .partners-page .process-step {

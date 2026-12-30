@@ -129,7 +129,7 @@ const showWebsiteSuccessReportSignup = post.slug === "why-business-websites-get-
 ---
 
 <Layout
-  title={`${post.title} - Websiteli`}
+  title={post.title.length > 50 ? post.title : `${post.title} - Websiteli`}
   description={post.description}
   canonicalPath={canonicalPath}
   lang={locale}
