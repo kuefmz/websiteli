@@ -301,12 +301,23 @@ const formUi = content?.ui?.form ?? {
     const detectedCurrency = getFormString(formData, "currency") || "";
     const detectedMarket = getFormString(formData, "pricingMarket") || "";
     const need = getFormString(formData, "project");
+    const needLabel = need && need !== "notSpecified"
+      ? form.querySelector("[data-package-select]")?.selectedOptions?.[0]?.textContent?.trim() || need
+      : "Not chosen";
+    const phone = getFormString(formData, "phone");
     const utm = getUtm(formData);
     const payload = {
       type: "form",
       name,
       email,
-      phone: getFormString(formData, "phone"),
+      phone,
+      // The Apps Script "Website newsletter & form" only stores and emails these
+      // four fields next to name, email and company. Without them the enquiry
+      // arrives without its message.
+      projectStage: needLabel,
+      automationGoal: message,
+      currentTools: `Phone: ${phone || "not given"} | Language: ${document.documentElement.lang} | Page: ${window.location.href}`,
+      timeline: "Not asked",
       company: getFormString(formData, "company"),
       need,
       message,

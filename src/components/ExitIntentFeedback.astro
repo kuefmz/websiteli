@@ -357,11 +357,18 @@ const feedbackCopy = copyByLocale[locale] ?? copyByLocale.en;
     }
 
     const attribution = window.websiteliGetAttribution?.() || {};
+    const feedbackMessage = `Exit feedback reason: ${reason}${details ? `\n\nAdditional note: ${details}` : ""}`;
     const payload = {
-      type: "feedback",
+      // The Apps Script rejects unknown types, so feedback uses the form type and its field names.
+      type: "form",
+      name: "Website feedback popup",
       email,
+      projectStage: "Website feedback",
+      automationGoal: feedbackMessage,
+      currentTools: `Page: ${window.location.href}`,
+      timeline: "Not asked",
       need: "website-feedback",
-      message: `Exit feedback reason: ${reason}${details ? `\n\nAdditional note: ${details}` : ""}`,
+      message: feedbackMessage,
       metadata: {
         language: document.documentElement.lang || "en",
         pageUrl: window.location.href,

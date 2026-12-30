@@ -542,15 +542,23 @@ const languageLinks = {
       const parsed = normalizeWebsite(state.website);
       const domain = parsed?.hostname?.replace(/^www\./, "") || state.website;
       const rec = recommendationPackages[state.packageKey];
+      const auditMessage = `Website audit request for ${state.website}. Goal: ${state.goal}. Friction: ${state.friction}. Quick diagnostic score: ${state.score}/100. Recommended package: ${rec.name}.`;
       const payload = {
-        type: "website_audit",
+        type: "form",
         name: "Website audit lead",
         email,
         phone: "",
         company: domain,
         need: state.packageKey,
-        message: `Website audit request for ${state.website}. Goal: ${state.goal}. Friction: ${state.friction}. Quick diagnostic score: ${state.score}/100. Recommended package: ${rec.name}.`,
+        message: auditMessage,
+        // Field names the Apps Script stores and emails.
+        projectStage: "Website audit",
+        automationGoal: auditMessage,
+        currentTools: `Website: ${state.website} | Page: ${window.location.href}`,
+        timeline: "Not asked",
         metadata: {
+          originalType: "website_audit",
+          inquiryIntent: "website_audit",
           language: locale,
           pageUrl: window.location.href,
           website: state.website,
