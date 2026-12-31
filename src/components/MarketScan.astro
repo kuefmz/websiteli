@@ -4,7 +4,7 @@ import { getMarketScanContent, type MarketScanLocale } from "../content/marketSc
 interface Props { locale?: MarketScanLocale; apiBase: string; }
 const { locale = "en", apiBase } = Astro.props;
 const c = getMarketScanContent(locale);
-const privacyPolicyVersion = "2026-06-24";
+const privacyPolicyVersion = "2026-12-31";
 ---
 
 <main class="market-scan" data-market-scan data-api-base={apiBase}>

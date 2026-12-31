@@ -3,6 +3,7 @@ import GermanBusinessWebsite from "../../../../components/GermanBusinessWebsite.
 import CTASection from "../../../../components/CTASection.astro";
 import TranslatedServicePage from "../../../../components/TranslatedServicePage.astro";
 import FAQ from "../../../../components/FAQ.astro";
+import { chatbotContent, hasChatbotOffer } from "../../../../content/chatbotOffer";
 import Layout from "../../../../layouts/Layout.astro";
 import { getLanguageCode, getLocaleContent, localeCodes, type LocaleCode } from "../../../../content/locales";
 import { getServiceLocales, getTranslatedService } from "../../../../content/serviceTranslations";
@@ -25,6 +26,11 @@ const detail = getServiceDetail(service.slug);
 const content = getLocaleContent(locale);
 const category = serviceCategoryDetails[service.category];
 const contactHref = `/${locale}/contact/?package=${service.packageKey}&sourcePage=/${locale}/services/${service.slug}/&intent=service_consultation`;
+// Both chatbot services lead to the one-week offer.
+const chatbotLocale = hasChatbotOffer(locale) ? locale : "en";
+const chatbotOfferLink = ["ai-chatbots", "rag-chatbots"].includes(service.slug)
+  ? { href: `/${chatbotLocale}/chatbot/`, label: chatbotContent.en.link }
+  : null;
 const pricingHref = `/${locale}/services-pricing/`;
 const servicesHref = `/${locale}/services-pricing/#problems`;
 const translated = getTranslatedService(locale, service.slug);
@@ -183,7 +189,9 @@ const schema = [
       <h1>{service.title}</h1>
       <p>{detail?.intro ?? service.description}</p>
       <div class="button-row">
-        <a class="button primary" href={contactHref} data-track-event="service_cta_click" data-track-label={service.slug}>{primaryCtaLabel}</a>
+        {chatbotOfferLink
+          ? <a class="button primary" href={chatbotOfferLink.href} data-track-event="service_cta_click" data-track-label={`${service.slug}:chatbot offer`}>{chatbotOfferLink.label}</a>
+          : <a class="button primary" href={contactHref} data-track-event="service_cta_click" data-track-label={service.slug}>{primaryCtaLabel}</a>}
         <a class="button secondary" href={pricingHref}>What else we do</a>
       </div>
     </section>

@@ -1,0 +1,252 @@
+---
+import FAQ from "../../../components/FAQ.astro";
+import Layout from "../../../layouts/Layout.astro";
+import { canPay, chatbotOffer } from "../../../config/chatbotOffer";
+import { chatbotContent, chatbotLocales, type ChatbotLocale } from "../../../content/chatbotOffer";
+import { getLocaleContent } from "../../../content/locales";
+import { whatsapp } from "../../../content/simple";
+
+export function getStaticPaths() {
+  return chatbotLocales.map((locale) => ({ params: { locale } }));
+}
+
+const locale = Astro.params.locale as ChatbotLocale;
+const c = chatbotContent[locale];
+const f = c.form;
+const price = canPay ? chatbotOffer.price[locale] : "";
+const alternates = chatbotLocales.map((code) => ({ locale: code, href: `/${code}/chatbot/` }));
+const systems = ["WordPress", "Wix", "Squarespace", "Shopify", "Webflow", "Jimdo"];
+const schema = [
+  {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    name: c.hero.title,
+    serviceType: "AI chatbot",
+    description: c.seo.description,
+    url: `https://websiteli.ch/${locale}/chatbot/`,
+    provider: { "@type": "Organization", name: "Websiteli", url: "https://websiteli.ch" },
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: c.faq.items.map((item) => ({
+      "@type": "Question",
+      name: item.question,
+      acceptedAnswer: { "@type": "Answer", text: item.answer },
+    })),
+  },
+];
+const client = {
+  paymentLink: canPay ? chatbotOffer.paymentLink : "",
+  whatsappUrl: whatsapp.url,
+  locale,
+  text: { sending: f.sending, paying: f.paying, thanks: f.thanks, whatsapp: f.whatsapp, invalid: f.invalid, error: f.error },
+};
+---
+
+<Layout title={c.seo.title} description={c.seo.description} canonicalPath={`/${locale}/chatbot/`} lang={locale} locale={locale} page="chatbot" alternates={alternates} content={getLocaleContent(locale)} schema={schema}>
+  <main class="subpage chatbot-offer">
+    <section class="home-hero">
+      <div class="section-shell home-hero-inner">
+        <div class="home-hero-copy">
+          <h1>{c.hero.title}</h1>
+          <p>{c.hero.text}</p>
+          {price && <p class="offer-price"><span class="visually-hidden">{c.price.label}: </span>{price}</p>}
+          <div class="home-hero-actions">
+            <a class="button primary" href="#order" data-track-event="chatbot_offer_cta_click" data-track-label="hero">{c.hero.cta}</a>
+            <a class="plain-link" href="#need">{c.hero.see}</a>
+          </div>
+        </div>
+        <figure class="offer-chat">
+          <figcaption>{c.chat.label}</figcaption>
+          <div class="bubble bubble-in"><small>{c.chat.visitor}</small><p>{c.chat.question}</p></div>
+          <div class="bubble bubble-out"><small>{c.chat.bot}</small><p>{c.chat.answer}</p></div>
+          <p class="offer-send">{c.chat.note}</p>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section-shell give-get">
+      <div class="give-get-sheet get-sheet">
+        <h2>{c.get.title}</h2>
+        <ul class="spark-list">{c.get.items.map((item) => <li>{item}</li>)}</ul>
+      </div>
+      <div class="give-get-sheet give-sheet" id="need">
+        <h2>{c.give.title}</h2>
+        <ul class="spark-list">{c.give.items.map((item) => <li>{item}</li>)}</ul>
+        <p>{c.give.after}</p>
+      </div>
+    </section>
+
+    <section class="section-shell steps">
+      <h2>{c.steps.title}</h2>
+      <ol>{c.steps.items.map((step) => <li><h3>{step.title}</h3><p>{step.text}</p></li>)}</ol>
+    </section>
+
+    <section class="chatbot-order" id="order">
+      <div class="section-shell">
+        <h2>{f.title}</h2>
+        <p class="order-intro">{f.text}</p>
+        {price && <p class="offer-price"><span class="visually-hidden">{c.price.label}: </span>{price}</p>}
+        <form class="contact-form" action="#order" method="post" novalidate data-chatbot-form>
+          <label class="website-field" aria-hidden="true">Fax<input name="fax" tabindex="-1" autocomplete="off" /></label>
+
+          <fieldset>
+            <legend>{f.groups.you}</legend>
+            <label>{f.name}<input name="name" autocomplete="name" maxlength="200" required /></label>
+            <label>{f.company}<input name="company" autocomplete="organization" maxlength="200" required /></label>
+            <label>{f.email}<input name="email" type="email" autocomplete="email" maxlength="200" required /></label>
+            <label><span>{f.phone} <small>({f.optional})</small></span><input name="phone" type="tel" autocomplete="tel" maxlength="60" /></label>
+          </fieldset>
+
+          <fieldset>
+            <legend>{f.groups.bot}</legend>
+            <label class="wide">{f.about}<small id="h-about">{f.aboutHint}</small><textarea name="about" rows="4" maxlength="4000" required aria-describedby="h-about"></textarea></label>
+            <label class="wide">{f.questions}<small id="h-questions">{f.questionsHint}</small><textarea name="questions" rows="8" maxlength="12000" required aria-describedby="h-questions"></textarea></label>
+            <label class="wide">{f.handoff}<small id="h-handoff">{f.handoffHint}</small><input name="handoff" maxlength="400" required aria-describedby="h-handoff" /></label>
+            <label class="wide">{f.languages}<small id="h-languages">{f.languagesHint}</small><input name="languages" maxlength="200" required aria-describedby="h-languages" /></label>
+            <label class="wide"><span>{f.more} <small>({f.optional})</small></span><small id="h-more">{f.moreHint}</small><textarea name="more" rows="4" maxlength="8000" aria-describedby="h-more"></textarea></label>
+            <label class="wide"><span>{f.never} <small>({f.optional})</small></span><input name="never" maxlength="1000" /></label>
+            <label class="wide"><span>{f.look} <small>({f.optional})</small></span><small id="h-look">{f.lookHint}</small><input name="look" maxlength="300" aria-describedby="h-look" /></label>
+            <p class="order-note">{f.files} <a href="mailto:info@websiteli.ch">info@websiteli.ch</a>.</p>
+          </fieldset>
+
+          <fieldset>
+            <legend>{f.groups.site}</legend>
+            <label class="wide">{f.website}<input name="site" inputmode="url" autocomplete="url" maxlength="300" placeholder="www." required /></label>
+            <label>{f.system}
+              <select name="system">
+                <option>{f.systemUnknown}</option>
+                {systems.map((system) => <option>{system}</option>)}
+                <option>{f.systemOther}</option>
+              </select>
+            </label>
+            <label>{f.installer}
+              <select name="installer">{f.installers.map((item) => <option>{item}</option>)}</select>
+            </label>
+          </fieldset>
+
+          <p class="order-note">{f.secret}</p>
+          <label class="privacy-consent">
+            <input name="privacy" type="checkbox" value="yes" required />
+            <span>{f.privacy} <a href="/privacy/" target="_blank" rel="noopener">{f.privacyLink}</a>.</span>
+          </label>
+          {!canPay && <p class="order-note">{c.price.later}</p>}
+          <button class="button primary" type="submit">{canPay ? f.pay : f.send}</button>
+          <p class="form-status" data-order-status aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+
+    <section class="section-shell simple-faq">
+      <h2>{c.faq.title}</h2>
+      <div class="faq-list">{c.faq.items.map((item) => <FAQ {...item} />)}</div>
+    </section>
+  </main>
+</Layout>
+
+<script is:inline define:vars={{ client }}>
+  const form = document.querySelector("[data-chatbot-form]");
+  const status = document.querySelector("[data-order-status]");
+  const button = form.querySelector("button[type='submit']");
+  const draftKey = "websiteli_chatbot_order";
+  const value = (name) => String(new FormData(form).get(name) || "").trim();
+
+  // Answers survive a reload or a trip to the payment page and back.
+  try {
+    const draft = JSON.parse(sessionStorage.getItem(draftKey) || "{}");
+    for (const [name, text] of Object.entries(draft)) {
+      const field = form.elements[name];
+      if (field && field.type !== "checkbox") field.value = text;
+    }
+  } catch {}
+  form.addEventListener("input", () => {
+    form.classList.remove("was-checked");
+    try {
+      const { fax, privacy, ...draft } = Object.fromEntries(new FormData(form));
+      sessionStorage.setItem(draftKey, JSON.stringify(draft));
+    } catch {}
+  });
+  window.addEventListener("pageshow", () => { button.disabled = false; });
+
+  form.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    if (value("fax")) return;
+    if (!form.checkValidity()) {
+      form.classList.add("was-checked");
+      status.textContent = client.text.invalid;
+      form.querySelector(":invalid:not(fieldset)")?.focus();
+      return;
+    }
+
+    // The same reference goes into the enquiry and into Stripe, so a payment can be matched to its answers.
+    const reference = `CB-${new Date().toISOString().slice(0, 10)}-${Math.random().toString(36).slice(2, 7)}`.toUpperCase();
+    const answers = [
+      `CHATBOT ORDER ${reference}`,
+      ["Website", "site"], ["Made with", "system"], ["Who adds the widget", "installer"],
+      ["What the business does", "about"], ["Questions and answers", "questions"],
+      ["Send people to", "handoff"], ["Languages", "languages"],
+      ["Also needs to know", "more"], ["Never talk about", "never"], ["Name and colours", "look"],
+    ].map((item) => (typeof item === "string" ? item : `${item[0]}:\n${value(item[1]) || "-"}`)).join("\n\n");
+    const attribution = window.websiteliGetAttribution?.() || {};
+    const payment = client.paymentLink ? "sent to Stripe, check that it was paid" : "price and payment link still to be sent";
+
+    button.disabled = true;
+    status.textContent = client.text.sending;
+    try {
+      // The Apps Script stores and emails only name, email, company, projectStage,
+      // automationGoal, currentTools and timeline. See CTASection.astro.
+      await fetch("https://script.google.com/macros/s/AKfycbyAMZy4vPe56lUmFA8-Q_MDJ-AS4aJJb0vOeiViGPneWtkYn9LKXla2BmSWflsvuE-lyw/exec", {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify({
+          type: "form",
+          name: value("name"),
+          email: value("email"),
+          phone: value("phone"),
+          company: value("company"),
+          projectStage: `AI chatbot in one week (${reference})`,
+          automationGoal: answers,
+          currentTools: `Phone: ${value("phone") || "not given"} | Language: ${client.locale} | Page: ${location.origin}${location.pathname}`,
+          timeline: `One week. Payment: ${payment}`,
+          need: "chatbotOffer",
+          message: answers,
+          metadata: {
+            ...attribution,
+            language: client.locale,
+            pageUrl: location.href,
+            reference,
+            privacyPolicyAccepted: true,
+            privacyPolicyVersion: "2026-12-31",
+            timestamp: new Date().toISOString(),
+          },
+        }),
+      });
+      window.trackWebsiteliEvent?.("enquiry_dispatched", { form_type: "chatbot_offer" });
+
+      if (client.paymentLink) {
+        status.textContent = client.text.paying;
+        const url = new URL(client.paymentLink);
+        url.searchParams.set("client_reference_id", reference);
+        url.searchParams.set("prefilled_email", value("email"));
+        url.searchParams.set("locale", client.locale);
+        location.assign(url);
+        return;
+      }
+
+      const link = document.createElement("a");
+      link.href = `${client.whatsappUrl}?text=${encodeURIComponent(`${answers.slice(0, 1500)}\n\n${value("name")}, ${value("email")}`)}`;
+      link.target = "_blank";
+      link.rel = "noopener";
+      link.textContent = client.text.whatsapp;
+      status.replaceChildren(client.text.thanks, document.createElement("br"), link);
+      form.reset();
+      try { sessionStorage.removeItem(draftKey); } catch {}
+    } catch (error) {
+      status.textContent = client.text.error;
+      console.error(error);
+    }
+    button.disabled = false;
+  });
+</script>

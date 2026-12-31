@@ -187,6 +187,8 @@ test("published pages omit service rates and browser pricing lookups", async () 
   const publicPrices = /CHF\s*\d[\d’',.]*(?!\d)|(?:€|£|\$)\s*\d[\d,.]*|\b\d[\d’',.]*\s*CHF\b/gi;
   for (const file of files.filter((file) => /\.(html|svg|txt)$/.test(file))) {
     const copy = await readFile(file, "utf8");
+    // The one-week chatbot offer is the only page with a public price.
+    if (/\/(?:en|de)\/chatbot\/index\.html$/.test(file)) continue;
     const text = file.endsWith("/partners/index.html") ? copy.replace(/CHF 100\b/g, "") : copy;
     assert.deepEqual(text.match(publicPrices), null, relative(distDir, file));
   }

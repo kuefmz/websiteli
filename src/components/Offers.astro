@@ -1,4 +1,5 @@
 ---
+import { chatbotContent, hasChatbotOffer } from "../content/chatbotOffer";
 import { getSimpleContent, whatsapp } from "../content/simple";
 
 interface Props {
@@ -29,6 +30,7 @@ const kinds = ["web", "it", "ai"];
             </p>
             <a class="plain-link" href={hrefs[index]} data-track-event="service_card_click" data-track-label={kinds[index]}>{offer.link}</a>
             {offer.secondLink && <a class="plain-link" href={`/${locale}/services/business-accounts-marketing/`} data-track-event="service_card_click" data-track-label="marketing">{offer.secondLink}</a>}
+            {index === 2 && hasChatbotOffer(locale) && <a class="plain-link" href={`/${locale}/chatbot/`} data-track-event="service_card_click" data-track-label="chatbot offer">{chatbotContent[locale].link}</a>}
           </div>
 
           {index === 0 && (

@@ -6,7 +6,7 @@ Read this before changing how the site looks or sounds.
 "You run your business. We do the computer stuff." Three things, always in this order: we build your website and get you seen (marketing belongs here, not in a fourth offer; promise only the account setup, the rest is by agreement), we look after your computer stuff (IT partner), we teach AI your boring jobs. All offer wording lives in `src/content/simple.ts`, once per language. A five-year-old should understand it. The technical names follow under "Grown-ups call it", for buyers and search engines.
 
 ## Voice
-Short sentences. Say what happens. No tech words outside "Grown-ups call it". No invented customers, numbers or quotes. Prices are promised in writing, never shown on the site.
+Short sentences. Say what happens. No tech words outside "Grown-ups call it". No invented customers, numbers or quotes. Prices are promised in writing, never shown on the site. The one exception is the fixed-price chatbot offer at `/en/chatbot/` and `/de/chatbot/` (wording in `src/content/chatbotOffer.ts`, price and Stripe link in `src/config/chatbotOffer.ts`).
 
 ## Where the look comes from
 - **Logo** (unchanged): fat round black strokes and a red four-point spark. Buttons are the stroke, list bullets are the spark. `websiteli-mark.png` is the same artwork, cropped for the header.

@@ -277,3 +277,28 @@ p { text-wrap: pretty; }
 .mobile-nav .mobile-quote, .mobile-nav .mobile-quote:hover { border-radius: 99px; background: var(--ink); color: #fff; }
 .mobile-nav a { color: var(--ink); }
 .mobile-nav a.mobile-quote { color: #fff; }
+
+/* The one-week chatbot offer */
+.chatbot-offer :is(#order, #need) { scroll-margin-top: 76px; }
+.offer-price { margin: 0 0 24px; font-size: var(--xl); font-weight: 800; line-height: 1.1; }
+.give-get { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px; padding-top: clamp(56px, 8vw, 112px); }
+.give-get-sheet { padding: clamp(28px, 4vw, 56px); border-radius: var(--paper); }
+.get-sheet { background: var(--note-green); }
+.give-sheet { background: var(--note-blue); }
+.give-get-sheet h2 { margin: 0 0 20px; font-size: clamp(2rem, 3.8vw, 3.125rem); line-height: 1.02; letter-spacing: -0.025em; }
+.give-get-sheet .spark-list { margin: 0; }
+.give-get-sheet > p { margin: 20px 0 0; color: var(--ink); }
+.chatbot-order { padding-block: clamp(56px, 8vw, 112px); background: var(--note-yellow); }
+.chatbot-order .section-shell { max-width: 820px; }
+.chatbot-order h2 { margin: 0; font-size: var(--xxl); line-height: 1; letter-spacing: -0.025em; }
+.order-intro { margin: 16px 0 24px; color: var(--ink); font-size: var(--l); }
+.chatbot-order fieldset { display: grid; grid-column: 1 / -1; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 14px; min-width: 0; margin: 0 0 20px; padding: 0; border: 0; }
+.chatbot-order legend { margin-bottom: 14px; padding: 0; font-size: var(--l); font-weight: 750; }
+.chatbot-order label { align-content: start; }
+.chatbot-order label small { font-size: var(--s); font-weight: 400; line-height: 1.4; }
+.chatbot-order :is(.wide, .order-note) { grid-column: 1 / -1; }
+.chatbot-order .order-note { margin: 0; color: var(--ink); font-size: var(--s); }
+.chatbot-order .order-note a { font-weight: 700; text-decoration: underline; }
+.chatbot-order .was-checked :is(input, textarea):invalid { border-color: #d3101a; outline: 2px solid #d3101a; }
+@media (max-width: 860px) { .give-get { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 560px) { .chatbot-order fieldset { grid-template-columns: minmax(0, 1fr); } }
